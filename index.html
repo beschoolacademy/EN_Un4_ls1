@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>be;school | Unit 4 Lesson 4-1: Types and Characteristics of Media</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beschool: {
+                            orange: '#FF5500',
+                            orangeDark: '#E04A00',
+                            orangeLight: '#FFF4ED',
+                            navy: '#0B1B48',
+                            navyLight: '#14285D',
+                            navyDark: '#07112E',
+                            slate: '#334155',
+                            muted: '#64748B',
+                            border: '#E2E8F0',
+                            bg: '#F8FAFC',
+                            card: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'Segoe UI', 'Tahoma', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #0B1B48;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flashcard-inner { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF5500; }
+
+        .main-top-tab { position: relative; transition: all 0.25s ease; }
+        .main-top-tab.active { color: #FF5500; background-color: #FFFFFF; border-bottom: 3.5px solid #FF5500; font-weight: 800; }
+        .main-top-tab:not(.active) { color: #64748B; background-color: transparent; border-bottom: 3.5px solid transparent; }
+        .main-top-tab:not(.active):hover { color: #0B1B48; background-color: #F1F5F9; }
+
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .tier-card { transition: all 0.3s ease; }
+        .tier-card.lit { transform: scale(1.03); box-shadow: 0 0 0 4px rgba(255, 85, 0, 0.25), 0 10px 25px -5px rgba(11, 27, 72, 0.18); }
+        .flow-arrow { transition: all 0.3s ease; opacity: 0.25; }
+        .flow-arrow.lit { opacity: 1; color: #FF5500; transform: scale(1.25); }
+        .packet { animation: pulseDot 1s ease-in-out infinite; }
+        @keyframes pulseDot { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+        .sort-chip.selected { outline: 3px solid #FF5500; outline-offset: 2px; }
+        .scroll-mt { scroll-margin-top: 140px; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-900 antialiased selection:bg-orange-500 selection:text-white font-sans">
+
+    <!-- 1. Landing screen (#screen-landing) -->
+    <div id="screen-landing" class="min-h-screen flex flex-col bg-[#0d1527] fade-in">
+        <div class="w-full bg-[#0d1527] text-white px-4 py-3 border-b border-slate-800/80 flex items-center justify-between">
+            <button onclick="window.close()" class="w-9 h-9 rounded-full bg-slate-800/90 text-slate-300 hover:text-white flex items-center justify-center transition" title="Close">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            <span class="text-xs sm:text-sm font-bold text-slate-200 tracking-wide">
+                Lesson 4-1 Revision - Be School
+            </span>
+            <button class="w-9 h-9 rounded-full bg-slate-800/90 text-slate-300 hover:text-white flex items-center justify-center transition" title="Options">
+                <i class="fa-solid fa-ellipsis text-sm"></i>
+            </button>
+        </div>
+
+        <div class="bg-gradient-to-b from-white via-orange-50/20 to-white pt-10 pb-12 px-4 sm:px-6 text-center border-b border-slate-200/60">
+            <div class="max-w-md mx-auto space-y-4">
+                <div class="inline-flex flex-col items-center select-none">
+                    <div dir="ltr" class="flex items-baseline font-black text-4xl sm:text-5xl tracking-tight leading-none">
+                        <span class="text-beschool-orange font-black">be</span><span class="text-beschool-orange font-black">;</span><span class="text-beschool-navy font-black">school</span>
+                    </div>
+                    <span class="text-sm font-black text-beschool-navy tracking-wider mt-1.5">مدرسة البرمجة</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B1B48] leading-tight pt-2">
+                    Be School Interactive Revision Platform
+                </h1>
+                <p class="text-xs text-slate-500 font-bold max-w-xs mx-auto">
+                    Programming &amp; AI • 2nd Secondary Grade • 2026/2027
+                </p>
+            </div>
+        </div>
+
+        <div class="flex-grow flex flex-col justify-center max-w-md w-full mx-auto px-4 py-8 space-y-5">
+            <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100 text-center space-y-4">
+                <div class="inline-flex items-center gap-1.5 bg-orange-100 text-beschool-orange px-3 py-1 rounded-full text-xs font-black">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Unit 4: Website Design • Lesson 4-1</span>
+                </div>
+
+                <h2 class="text-xl sm:text-2xl font-black text-beschool-navy leading-snug">
+                    Types and Characteristics of Media
+                </h2>
+
+                <p class="text-xs text-slate-500 leading-relaxed font-medium">
+                    How TV, radio, newspapers, websites, and SNS differ, the strengths and constraints of websites, and how to choose and combine media for a purpose and audience.
+                </p>
+
+                <div class="pt-2">
+                    <button onclick="goToNameEntryScreen()" class="w-full py-3.5 px-6 rounded-2xl bg-beschool-orange hover:bg-beschool-orangeDark text-white font-black text-base shadow-lg shadow-orange-500/30 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <span>Start Revision</span>
+                        <span class="text-lg">🎯</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-md text-center">
+                <p class="text-[11px] sm:text-xs text-slate-600 font-bold leading-relaxed">
+                    Welcome to the first lesson of Unit 4 in Programming and Artificial Intelligence.
+                </p>
+            </div>
+        </div>
+
+        <div class="py-4 text-center text-[11px] text-slate-400">
+            be;school © School of Programming 2026/2027
+        </div>
+    </div>
+
+    <!-- 2. Student name screen (#screen-name-entry) -->
+    <div id="screen-name-entry" class="hidden min-h-screen flex flex-col bg-[#0d1527] fade-in">
+        <div class="w-full bg-[#0d1527] text-white px-4 py-3 border-b border-slate-800/80 flex items-center justify-between">
+            <button onclick="goToLandingScreen()" class="w-9 h-9 rounded-full bg-slate-800/90 text-slate-300 hover:text-white flex items-center justify-center transition" title="Back">
+                <i class="fa-solid fa-arrow-left text-sm"></i>
+            </button>
+            <span class="text-xs sm:text-sm font-bold text-slate-200">
+                Student Registration
+            </span>
+            <div class="w-9"></div>
+        </div>
+
+        <div class="flex-grow flex items-center justify-center p-4">
+            <div class="max-w-md w-full bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-16 h-16 rounded-2xl bg-orange-100 text-beschool-orange mx-auto flex items-center justify-center text-2xl shadow-inner">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-beschool-navy">
+                        Enter Your Name to Continue
+                    </h3>
+                    <p class="text-xs text-slate-500 font-medium">
+                        Your name appears on your result and feedback in the Types and Characteristics of Media exam (50 questions).
+                    </p>
+                </div>
+
+                <div class="space-y-2 text-left">
+                    <label for="studentNameInput" class="block text-xs font-black text-beschool-navy">
+                        Student Full Name:
+                    </label>
+                    <div class="relative">
+                        <input
+                            type="text"
+                            id="studentNameInput"
+                            dir="auto"
+                            placeholder="Type your name here..."
+                            maxlength="40"
+                            onkeypress="if(event.key === 'Enter') startPlatformWithStudentName()"
+                            class="w-full py-3.5 pl-11 pr-4 rounded-xl border-2 border-slate-200 focus:border-beschool-orange focus:outline-none text-sm font-bold text-beschool-navy placeholder:text-slate-400 transition"
+                        />
+                        <i class="fa-regular fa-id-card absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    </div>
+                    <div id="nameErrorAlert" class="hidden text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>Please enter your name first to proceed!</span>
+                    </div>
+                </div>
+
+                <button onclick="startPlatformWithStudentName()" class="w-full py-3.5 px-6 rounded-2xl bg-beschool-orange hover:bg-beschool-orangeDark text-white font-black text-sm sm:text-base shadow-lg shadow-orange-500/30 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <span>Enter Platform &amp; Start</span>
+                    <span>🚀</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Main platform (#screen-main-platform) -->
+    <div id="screen-main-platform" class="hidden min-h-screen flex flex-col bg-[#F8FAFC] fade-in">
+        <header class="sticky top-0 z-50 bg-white border-b border-beschool-border shadow-xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="h-20 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-col select-none cursor-pointer group items-center sm:items-start" onclick="switchNavTab('study')">
+                            <div dir="ltr" class="flex items-baseline font-black text-3xl sm:text-4xl tracking-tight leading-none">
+                                <span class="text-beschool-orange font-black">be</span><span class="text-beschool-orange font-black">;</span><span class="text-beschool-navy font-black">school</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-black text-beschool-navy tracking-wider mt-1 text-center w-full group-hover:text-beschool-orange transition-colors">مدرسة البرمجة</span>
+                        </div>
+                        <div class="hidden md:block h-10 w-px bg-beschool-border ml-2"></div>
+                        <div class="hidden md:flex flex-col">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-orange-50 text-beschool-orange border border-orange-200/80 w-fit">
+                                <i class="fa-solid fa-graduation-cap text-[10px]"></i>
+                                Programming &amp; AI Curriculum 2026/2027
+                            </span>
+                            <span class="text-xs font-bold text-beschool-slate mt-1">2nd Secondary Grade • Unit 4: Website Design</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="flex items-center gap-2 bg-orange-50/80 border border-orange-200 px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-user-check text-beschool-orange text-xs"></i>
+                            <span id="headerStudentName" class="text-xs font-black text-beschool-navy max-w-[110px] sm:max-w-xs truncate">
+                                Student
+                            </span>
+                        </div>
+                        <button onclick="exitToLanding()" title="Exit" class="p-2.5 rounded-xl border border-beschool-border hover:bg-rose-50 hover:text-rose-600 text-beschool-slate text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
+                            <span class="hidden sm:inline">Exit</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-beschool-border">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <nav class="flex items-center justify-start gap-1 sm:gap-3 text-xs sm:text-base font-bold overflow-x-auto py-1">
+                        <button id="tabNav-study" onclick="switchNavTab('study')" class="main-top-tab active sm:flex-initial py-3 px-3 sm:px-5 rounded-t-xl flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-book-open text-sm sm:text-base"></i>
+                            <span>1. Explanation</span>
+                        </button>
+                        <button id="tabNav-revision" onclick="switchNavTab('revision')" class="main-top-tab sm:flex-initial py-3 px-3 sm:px-5 rounded-t-xl flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-layer-group text-sm sm:text-base"></i>
+                            <span>2. Revision</span>
+                        </button>
+                        <button id="tabNav-book-solutions" onclick="switchNavTab('book-solutions')" class="main-top-tab sm:flex-initial py-3 px-3 sm:px-5 rounded-t-xl flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-book-bookmark text-sm sm:text-base text-beschool-orange"></i>
+                            <span>3. Textbook Solutions</span>
+                        </button>
+                        <button id="tabNav-questions" onclick="switchNavTab('questions')" class="main-top-tab sm:flex-initial py-3 px-3 sm:px-5 rounded-t-xl flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-circle-question text-sm sm:text-base"></i>
+                            <span>4. Exam (50 Questions)</span>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+            <!-- Banner Header -->
+            <div class="bg-white rounded-2xl p-5 sm:p-7 border border-beschool-border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2 text-xs font-bold text-beschool-muted">
+                        <span>Unit 4: Website Design</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span class="text-beschool-orange font-black">Lesson 4-1</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-beschool-navy">
+                        Types and Characteristics of Media
+                    </h1>
+                    <p class="text-xs sm:text-sm text-beschool-muted">
+                        No medium is best for everything: match the medium to the purpose and audience, and combine media.
+                    </p>
+                </div>
+                <button onclick="switchNavTab('questions')" class="px-5 py-2.5 rounded-xl bg-beschool-orange hover:bg-beschool-orangeDark text-white text-xs sm:text-sm font-black flex items-center gap-2 shadow-xs transition shrink-0 w-fit">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>Start the Exam (50 Questions)</span>
+                </button>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- 1. STUDY TAB -->
+            <!-- ========================================================================= -->
+            <div id="pane-study" class="space-y-6">
+                <!-- Lesson hook -->
+                <div class="bg-gradient-to-r from-beschool-navy via-beschool-navyLight to-[#1e3a8a] text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-beschool-orange text-white shadow-xs">
+                            <i class="fa-solid fa-bullseye"></i>
+                            <span>Key fact: no medium is best for everything!</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl lg:text-3xl font-black leading-snug">
+                            Before building a website, ask: <span class="text-orange-300">why a website at all?</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-3xl">
+                            <strong class="text-white">TV</strong> reaches millions at once but only one way. <strong class="text-white">Radio</strong> can be received almost anywhere but conveys sound only. A <strong class="text-white">newspaper</strong> lasts on paper without the Internet. A <strong class="text-white">website</strong> combines text, images, and video, updates at any time, and can even respond through forms, while <strong class="text-white">SNS</strong> (social networking services) spreads news the fastest of all. Each medium has its own strengths and constraints, so the smart choice depends on the <strong class="text-white">message</strong> and the <strong class="text-white">audience</strong>.
+                        </p>
+                        <div class="p-3 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm font-bold">
+                            <i class="fa-solid fa-circle-question text-beschool-orange mr-1"></i>
+                            Guiding question: What are the strengths and constraints of different media, and how do you choose the right one for a purpose and audience?
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning objectives -->
+                <div class="bg-white rounded-2xl p-5 border border-beschool-border shadow-xs space-y-3">
+                    <strong class="block text-beschool-navy font-black text-sm"><i class="fa-solid fa-flag-checkered mr-1 text-beschool-orange"></i> Learning Objectives (Textbook p. 75): by the end of this lesson you will be able to...</strong>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 font-bold">
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>Compare the characteristics of different media, and explain the strengths and constraints of websites.</span></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>Choose suitable media for a given purpose and audience, and justify the choice.</span></div>
+                    </div>
+                </div>
+
+                <!-- Lesson map -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">
+                    <div class="p-4 rounded-2xl bg-white border border-beschool-border shadow-xs space-y-1">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-orange-100 text-beschool-orange flex items-center justify-center text-lg"><i class="fa-solid fa-tower-broadcast"></i></div>
+                        <strong class="block text-beschool-navy font-black">5 Media</strong>
+                        <span class="text-beschool-muted font-bold">TV, radio, newspaper, website, SNS</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-beschool-border shadow-xs space-y-1">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg"><i class="fa-solid fa-right-left"></i></div>
+                        <strong class="block text-beschool-navy font-black">One-way / Two-way</strong>
+                        <span class="text-beschool-muted font-bold">Can users respond?</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-beschool-border shadow-xs space-y-1">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <strong class="block text-beschool-navy font-black">Strengths / Constraints</strong>
+                        <span class="text-beschool-muted font-bold">Of websites</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-beschool-border shadow-xs space-y-1">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg"><i class="fa-solid fa-puzzle-piece"></i></div>
+                        <strong class="block text-beschool-navy font-black">Choose &amp; Combine</strong>
+                        <span class="text-beschool-muted font-bold">By purpose and audience</span>
+                    </div>
+                </div>
+
+                <!-- Part 1: Comparing media -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">Part 1 • Textbook p. 76</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">Comparing the Characteristics of Different Media</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted hidden sm:inline">Tap each medium</span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-orange-50/60 border-2 border-orange-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        Each medium for conveying information has <strong>different characteristics</strong>. When planning a website, it is important to understand the differences from other media.
+                        <span class="block mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] sm:text-xs">
+                            <span class="p-2 rounded-lg bg-white border border-orange-200"><strong class="text-beschool-navy">One-way:</strong> information goes from sender to receiver only.</span>
+                            <span class="p-2 rounded-lg bg-white border border-orange-200"><strong class="text-beschool-navy">Two-way:</strong> users can respond and share.</span>
+                        </span>
+                    </div>
+
+                    <!-- Textbook table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-xl overflow-hidden min-w-[560px]">
+                            <thead class="bg-slate-100 text-beschool-navy font-black border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">Medium</th>
+                                    <th class="p-3">Information conveyed</th>
+                                    <th class="p-3">Characteristics</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-3 font-black text-rose-800 bg-rose-50/50 whitespace-nowrap"><i class="fa-solid fa-tv mr-1"></i> TV</td>
+                                    <td class="p-3">Video + audio</td>
+                                    <td class="p-3">Reaches <strong>many people simultaneously</strong>. Appeals to sight and hearing. <strong>One-way</strong>, from sender to receiver.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-3 font-black text-amber-800 bg-amber-50/50 whitespace-nowrap"><i class="fa-solid fa-radio mr-1"></i> Radio</td>
+                                    <td class="p-3">Audio</td>
+                                    <td class="p-3">Appeals <strong>only to hearing</strong>. Can be received <strong>almost anywhere</strong> and alongside other tasks. <strong>One-way</strong>.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-3 font-black text-slate-800 bg-slate-100/70 whitespace-nowrap"><i class="fa-solid fa-newspaper mr-1"></i> Newspaper</td>
+                                    <td class="p-3">Text + images</td>
+                                    <td class="p-3"><strong>Remains physically</strong> as a printed medium. Can be read <strong>without an Internet connection</strong>. <strong>One-way</strong>.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-3 font-black text-blue-800 bg-blue-50/50 whitespace-nowrap"><i class="fa-solid fa-globe mr-1"></i> Website</td>
+                                    <td class="p-3">Text + images + video + audio</td>
+                                    <td class="p-3">Diverse information can be <strong>combined</strong>. Can be <strong>updated at any time</strong>. Basically one-way, but <strong>two-way</strong> interaction is also possible through forms, comments, etc.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-3 font-black text-purple-800 bg-purple-50/50 whitespace-nowrap"><i class="fa-solid fa-share-nodes mr-1"></i> SNS</td>
+                                    <td class="p-3">Text + images + video + audio</td>
+                                    <td class="p-3">Highly effective at <strong>spreading information rapidly</strong>. Users can <strong>post and share</strong> information. <strong>Two-way</strong>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Media explorer -->
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 text-xs">
+                        <button onclick="selectMedium(0)" class="media-btn p-3 rounded-xl border bg-white text-center transition"><i class="fa-solid fa-tv text-rose-600 text-2xl"></i><strong class="block text-beschool-navy mt-1">TV</strong></button>
+                        <button onclick="selectMedium(1)" class="media-btn p-3 rounded-xl border bg-white text-center transition"><i class="fa-solid fa-radio text-amber-600 text-2xl"></i><strong class="block text-beschool-navy mt-1">Radio</strong></button>
+                        <button onclick="selectMedium(2)" class="media-btn p-3 rounded-xl border bg-white text-center transition"><i class="fa-solid fa-newspaper text-slate-700 text-2xl"></i><strong class="block text-beschool-navy mt-1">Newspaper</strong></button>
+                        <button onclick="selectMedium(3)" class="media-btn p-3 rounded-xl border bg-white text-center transition"><i class="fa-solid fa-globe text-blue-600 text-2xl"></i><strong class="block text-beschool-navy mt-1">Website</strong></button>
+                        <button onclick="selectMedium(4)" class="media-btn p-3 rounded-xl border bg-white text-center transition"><i class="fa-solid fa-share-nodes text-purple-600 text-2xl"></i><strong class="block text-beschool-navy mt-1">SNS</strong></button>
+                    </div>
+                    <div id="mediumDetail" class="p-4 rounded-xl bg-white border-2 border-orange-200 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+
+                    <!-- One-way / two-way lab -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-beschool-border space-y-3">
+                        <strong class="block text-beschool-navy font-black text-sm"><i class="fa-solid fa-flask mr-1 text-beschool-orange"></i> Quick lab: One-way or two-way? Choose for each medium</strong>
+                        <div id="wayLab" class="space-y-2"></div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="wayScore" class="text-xs font-black text-beschool-navy">Score: 0 / 5</span>
+                            <button onclick="resetWay()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-beschool-slate hover:bg-slate-100 transition"><i class="fa-solid fa-rotate-right mr-1"></i> Start again</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 2: Strengths and constraints -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">Part 2 • Textbook p. 76-77</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">Strengths and Constraints of Websites</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted hidden sm:inline">5 strengths, 3 constraints</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-2xl bg-emerald-50/60 border-2 border-emerald-200 space-y-2">
+                            <strong class="flex items-center gap-2 text-emerald-800 font-black"><i class="fa-solid fa-thumbs-up"></i> (1) Strengths of websites</strong>
+                            <ol class="space-y-1.5 text-slate-700 leading-relaxed">
+                                <li class="flex gap-2"><span class="font-black text-emerald-700">①</span><span>Diverse information such as <strong>text, images, and video</strong> can be <strong>combined</strong> and presented.</span></li>
+                                <li class="flex gap-2"><span class="font-black text-emerald-700">②</span><span>Information can be <strong>updated at any time</strong>.</span></li>
+                                <li class="flex gap-2"><span class="font-black text-emerald-700">③</span><span>Can be <strong>accessed from almost anywhere</strong> in the world.</span></li>
+                                <li class="flex gap-2"><span class="font-black text-emerald-700">④</span><span><strong>Two-way interaction</strong> with users is possible through forms, comments, etc.</span></li>
+                                <li class="flex gap-2"><span class="font-black text-emerald-700">⑤</span><span>Can be used with <strong>just a browser</strong>; no dedicated app installation is required.</span></li>
+                            </ol>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50/60 border-2 border-rose-200 space-y-2">
+                            <strong class="flex items-center gap-2 text-rose-800 font-black"><i class="fa-solid fa-triangle-exclamation"></i> (2) Constraints of websites</strong>
+                            <ol class="space-y-1.5 text-slate-700 leading-relaxed">
+                                <li class="flex gap-2"><span class="font-black text-rose-700">①</span><span>Normally <strong>requires an Internet connection</strong> (unless the page is cached).</span></li>
+                                <li class="flex gap-2"><span class="font-black text-rose-700">②</span><span>Information <strong>does not reach users unless they actively access it</strong>.</span></li>
+                                <li class="flex gap-2"><span class="font-black text-rose-700">③</span><span><strong>Display and loading speed may differ</strong> depending on the user's device and network environment.</span></li>
+                            </ol>
+                            <p class="text-[11px] font-bold text-rose-900 bg-white border border-rose-200 rounded-lg p-2"><i class="fa-regular fa-lightbulb mr-1"></i> Memory hook: <strong>diverse, updatable, global, two-way</strong> (strengths) vs. <strong>needs Internet; users must seek it</strong> (constraints).</p>
+                        </div>
+                    </div>
+
+                    <!-- Strength or constraint lab -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-beschool-border space-y-3">
+                        <strong class="block text-beschool-navy font-black text-sm"><i class="fa-solid fa-puzzle-piece mr-1 text-beschool-orange"></i> Sorting lab: Strength or constraint of a website? Choose for each statement</strong>
+                        <div id="scLab" class="space-y-2"></div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="scScore" class="text-xs font-black text-beschool-navy">Score: 0 / 8</span>
+                            <button onclick="resetSC()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-beschool-slate hover:bg-slate-100 transition"><i class="fa-solid fa-rotate-right mr-1"></i> Start again</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                        <strong class="block font-black mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Exam trap</strong>
+                        “Information automatically reaches users without them actively accessing it” is <strong>NOT</strong> a characteristic of websites. A website waits for users to come to it; that is a <strong>constraint</strong>.
+                    </div>
+                </div>
+
+                <!-- Part 3: Choosing media -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">Part 3 • Textbook p. 77</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">Choosing Media According to Purpose</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted hidden sm:inline">Match the medium to the purpose</span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">When conveying information, it is important to choose the <strong>most suitable medium</strong> according to the <strong>purpose</strong> and <strong>target audience</strong>.</p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-xl overflow-hidden min-w-[560px]">
+                            <thead class="bg-slate-100 text-beschool-navy font-black border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">Purpose</th>
+                                    <th class="p-3">Examples of suitable media</th>
+                                    <th class="p-3">Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr class="hover:bg-slate-50 transition"><td class="p-3 font-bold">Inform many people at once</td><td class="p-3 font-black text-rose-800">TV, SNS ads</td><td class="p-3">Wide reach</td></tr>
+                                <tr class="hover:bg-slate-50 transition"><td class="p-3 font-bold">Provide detailed information</td><td class="p-3 font-black text-blue-800">Website</td><td class="p-3">No limit on information volume; can be viewed at any time</td></tr>
+                                <tr class="hover:bg-slate-50 transition"><td class="p-3 font-bold">Deliver information directly to specific people</td><td class="p-3 font-black text-emerald-800">Email, direct messages</td><td class="p-3">Can be delivered individually</td></tr>
+                                <tr class="hover:bg-slate-50 transition"><td class="p-3 font-bold">Spread by word of mouth</td><td class="p-3 font-black text-purple-800">SNS</td><td class="p-3">Users can voluntarily share and spread information</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Purpose matcher -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-orange-50/60 to-white border-2 border-orange-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <strong class="text-beschool-navy font-black text-sm"><i class="fa-solid fa-bullseye mr-1 text-beschool-orange"></i> Media matcher: read the situation, pick the best medium</strong>
+                            <span class="text-[11px] font-black text-beschool-muted">Situation <span id="matchIdx">1</span> / <span id="matchTotal">8</span> • Score <span id="matchScore">0</span></span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200">
+                            <span id="matchGoal" class="inline-block text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 mb-1">Goal: ?</span>
+                            <p id="matchText" class="text-xs sm:text-sm font-bold text-beschool-navy leading-relaxed"></p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                            <button onclick="answerMatch('tv')" class="match-btn p-2.5 rounded-xl bg-white border-2 border-rose-200 font-black text-rose-800 hover:bg-rose-50 transition"><i class="fa-solid fa-tv mr-1"></i> TV</button>
+                            <button onclick="answerMatch('web')" class="match-btn p-2.5 rounded-xl bg-white border-2 border-blue-200 font-black text-blue-800 hover:bg-blue-50 transition"><i class="fa-solid fa-globe mr-1"></i> Website</button>
+                            <button onclick="answerMatch('sns')" class="match-btn p-2.5 rounded-xl bg-white border-2 border-purple-200 font-black text-purple-800 hover:bg-purple-50 transition"><i class="fa-solid fa-share-nodes mr-1"></i> SNS</button>
+                            <button onclick="answerMatch('email')" class="match-btn p-2.5 rounded-xl bg-white border-2 border-emerald-200 font-black text-emerald-800 hover:bg-emerald-50 transition"><i class="fa-solid fa-envelope mr-1"></i> Email</button>
+                        </div>
+                        <div id="matchFeedback" class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 font-bold">Ask first: is the goal wide reach, full detail, spreading, or a direct message?</div>
+                        <div class="flex justify-end">
+                            <button onclick="nextMatch()" class="px-4 py-2 rounded-xl bg-beschool-navy hover:bg-beschool-navyLight text-white text-xs font-black transition">Next situation <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                        <strong class="block font-black mb-1"><i class="fa-regular fa-lightbulb mr-1"></i> PAUSE &amp; THINK (p. 77)</strong>
+                        Which medium would you choose to reach the most people at once, and which to let them respond to you?
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="block mt-2 text-[11px] font-black text-beschool-orange hover:underline">Reveal model answer</button>
+                        <span class="hidden block mt-1 p-2.5 rounded-lg bg-white border border-amber-200 font-bold">To reach the most people at once: <strong>TV</strong> (or SNS ads), because of its wide reach to many people simultaneously. To let them respond: a <strong>two-way</strong> medium such as <strong>SNS</strong> or a <strong>website</strong> with forms and comments. TV is one-way, so viewers cannot reply through it.</span>
+                    </div>
+                </div>
+
+                <!-- Part 4: Combining media -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">Part 4 • Textbook p. 77</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">Combining Media: Each One Does What It Does Best</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted hidden sm:inline">Follow the campaign step by step</span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-blue-50/60 border-2 border-blue-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        In practice, <strong>multiple media are often used in combination</strong>.<br>
+                        <span class="font-bold text-blue-900">e.g., A TV commercial directs viewers to a website, and the website encourages spreading information through SNS.</span>
+                    </div>
+
+                    <!-- Combo simulator -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-orange-50/60 to-white border-2 border-orange-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <strong class="text-beschool-navy font-black text-sm"><i class="fa-solid fa-play mr-1 text-beschool-orange"></i> Campaign simulator: launching a new phone</strong>
+                            <button onclick="comboReset()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-beschool-slate hover:bg-slate-100 transition"><i class="fa-solid fa-rotate-right mr-1"></i> Reset</button>
+                        </div>
+                        <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-1 sm:gap-2 text-center">
+                            <div id="combo-tv" class="tier-card p-2 sm:p-3 rounded-xl bg-white border-2 border-rose-200">
+                                <i class="fa-solid fa-tv text-rose-600 text-xl sm:text-2xl"></i>
+                                <strong class="block text-[11px] sm:text-sm text-beschool-navy font-black mt-1">TV ad</strong>
+                                <span class="block text-[10px] text-rose-800 font-bold">wide reach</span>
+                            </div>
+                            <i id="comboArr-1" class="flow-arrow fa-solid fa-arrow-right text-slate-400"></i>
+                            <div id="combo-web" class="tier-card p-2 sm:p-3 rounded-xl bg-white border-2 border-blue-200">
+                                <i class="fa-solid fa-globe text-blue-600 text-xl sm:text-2xl"></i>
+                                <strong class="block text-[11px] sm:text-sm text-beschool-navy font-black mt-1">Website</strong>
+                                <span class="block text-[10px] text-blue-800 font-bold">full detail</span>
+                            </div>
+                            <i id="comboArr-2" class="flow-arrow fa-solid fa-arrow-right text-slate-400"></i>
+                            <div id="combo-sns" class="tier-card p-2 sm:p-3 rounded-xl bg-white border-2 border-purple-200">
+                                <i class="fa-solid fa-share-nodes text-purple-600 text-xl sm:text-2xl"></i>
+                                <strong class="block text-[11px] sm:text-sm text-beschool-navy font-black mt-1">SNS</strong>
+                                <span class="block text-[10px] text-purple-800 font-bold">word of mouth</span>
+                            </div>
+                        </div>
+                        <div id="comboPanel" class="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm space-y-2 min-h-[90px]"></div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="comboStepLbl" class="text-[11px] font-black text-beschool-muted">Step 0 / 3</span>
+                            <button id="comboNextBtn" onclick="comboNext()" class="px-5 py-2 rounded-xl bg-beschool-navy hover:bg-beschool-navyLight text-white text-xs font-black transition">Start <i class="fa-solid fa-play ml-1"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Media mix planner -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-beschool-border space-y-3">
+                        <strong class="block text-beschool-navy font-black text-sm"><i class="fa-solid fa-sliders mr-1 text-beschool-orange"></i> Media-mix planner: switch media on and see which goals are covered</strong>
+                        <p class="text-[11px] sm:text-xs text-beschool-muted font-bold">Scenario: a public library wants to announce a new free reading program to the whole city, including families with no home Internet.</p>
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-xs" id="mixToggles"></div>
+                        <div id="mixGoals" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+                        <div id="mixVerdict" class="p-3 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600"></div>
+                    </div>
+                </div>
+
+                <!-- Part 5: Think as an engineer -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">Part 5 • Think as an Engineer (p. 78-79)</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">Analyze the Audience: Is a Website Enough?</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted hidden sm:inline">Tap each audience group</span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-purple-50/60 border-2 border-purple-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="text-beschool-navy">Engineer's rule:</strong> start from the audience that is <strong>hardest to reach</strong>, and ask which medium already reaches them where they are. One medium only rarely reaches everyone, so <strong>combine media by purpose</strong>.
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                        <button onclick="selectAudience(0)" class="aud-btn p-3 rounded-xl border bg-white text-left transition flex items-center gap-2"><i class="fa-solid fa-house-chimney text-amber-600 text-xl"></i><strong class="text-beschool-navy">A family with no home Internet</strong></button>
+                        <button onclick="selectAudience(1)" class="aud-btn p-3 rounded-xl border bg-white text-left transition flex items-center gap-2"><i class="fa-solid fa-user-graduate text-blue-600 text-xl"></i><strong class="text-beschool-navy">A student</strong></button>
+                        <button onclick="selectAudience(2)" class="aud-btn p-3 rounded-xl border bg-white text-left transition flex items-center gap-2"><i class="fa-solid fa-book text-emerald-600 text-xl"></i><strong class="text-beschool-navy">The librarian</strong></button>
+                    </div>
+                    <div id="audDetail" class="p-4 rounded-xl bg-white border-2 border-purple-200 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                        <strong class="block font-black mb-1"><i class="fa-regular fa-lightbulb mr-1"></i> Stuck? (p. 79)</strong>
+                        Start from the audience your survey shows is hardest to reach: which medium already reaches them where they are?
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="block mt-2 text-[11px] font-black text-beschool-orange hover:underline">Show a hint</button>
+                        <span class="hidden block mt-1 p-2.5 rounded-lg bg-white border border-amber-200 font-bold">Families who may not be online are reached by <strong>offline</strong> media: a printed poster or newspaper (lasts on paper, no Internet needed) or local radio (received almost anywhere). The website then holds the full details for everyone who can go online.</span>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-gradient-to-r from-orange-50 to-amber-50 border-2 border-orange-200 text-xs sm:text-sm text-beschool-navy font-bold leading-relaxed">
+                        <strong class="block text-beschool-orange font-black mb-1"><i class="fa-solid fa-star mr-1"></i> Key takeaway</strong>
+                        No medium is best for everything: match the medium to the purpose and audience, and combine media so each does what it does best.
+                    </div>
+                </div>
+
+                <!-- Lesson question answered -->
+                <div class="bg-white rounded-2xl p-6 border-2 border-blue-200 shadow-xs space-y-3">
+                    <span class="text-xs font-black bg-blue-600 text-white px-3 py-1 rounded-lg"><i class="fa-solid fa-circle-question mr-1"></i> Lesson Question — Answered (p. 79)</span>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        Each medium has its own character: <strong>TV</strong> reaches many at once but one-way; <strong>radio</strong> is sound only but reaches anywhere; a <strong>newspaper</strong> lasts on paper without the Internet; a <strong>website</strong> combines text, images, and video, updates any time, and allows two-way interaction, though it needs an Internet connection and only reaches those who seek it; and <strong>SNS</strong> spreads information fastest and is two-way. Because no single medium is best for everything, the right choice depends on the <strong>purpose</strong> and the <strong>target audience</strong> (wide reach, full detail, direct delivery, or word of mouth), and in practice <strong>several media are combined</strong> so each does what it does best.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- 2. REVISION TAB -->
+            <!-- ========================================================================= -->
+            <div id="pane-revision" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">Quick Recall Tool</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">Lesson 4-1 Concept Flashcards (click to flip)</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted">8 exam-ready cards</span>
+                    </div>
+                    <div id="flashcardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Exam-eve summary -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-beschool-border shadow-xs space-y-6">
+                    <div class="border-b border-beschool-border pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] font-black bg-orange-100 text-beschool-orange px-2.5 py-0.5 rounded-md">Exam-Eve Summary</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">Remember Always (the key points of Lesson 4-1)</h3>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="readSummaryAloud()" id="ttsBtn" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-orange-50 hover:text-beschool-orange text-beschool-navy text-xs font-bold transition flex items-center gap-1.5">
+                                <i id="ttsIcon" class="fa-solid fa-volume-high"></i>
+                                <span id="ttsLabel">Listen to Summary 🎙️</span>
+                            </button>
+                            <button onclick="copySummaryText()" class="px-3.5 py-2 rounded-xl bg-beschool-navy hover:bg-beschool-navyLight text-white text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copyBtnLabel">Copy Summary</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-beschool-border space-y-2">
+                            <div class="flex items-center gap-2 text-beschool-orange font-black"><i class="fa-solid fa-tower-broadcast"></i><span>1. The five media (memorize the table):</span></div>
+                            <p class="text-beschool-slate leading-relaxed">
+                                <strong>TV</strong> → video + audio; many people at once; sight and hearing; <strong>one-way</strong>.<br>
+                                <strong>Radio</strong> → audio only; almost anywhere, alongside other tasks; <strong>one-way</strong>.<br>
+                                <strong>Newspaper</strong> → text + images; printed, no Internet needed; <strong>one-way</strong>.<br>
+                                <strong>Website</strong> → all types combined; updated any time; basically one-way but <strong>two-way possible</strong> (forms, comments).<br>
+                                <strong>SNS</strong> → all types; spreads fastest; users post and share; <strong>two-way</strong>.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-beschool-border space-y-2">
+                            <div class="flex items-center gap-2 text-beschool-orange font-black"><i class="fa-solid fa-scale-balanced"></i><span>2. Website strengths (5) and constraints (3):</span></div>
+                            <p class="text-beschool-slate leading-relaxed">
+                                <strong>Strengths:</strong> ① combines text, images, video ② updated any time ③ accessed from almost anywhere ④ two-way through forms and comments ⑤ just a browser, no app to install.<br>
+                                <strong>Constraints:</strong> ① needs an Internet connection (unless cached) ② does not reach users unless they actively access it ③ speed and display differ by device and network.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-beschool-border space-y-2">
+                            <div class="flex items-center gap-2 text-beschool-orange font-black"><i class="fa-solid fa-bullseye"></i><span>3. Choosing media by purpose:</span></div>
+                            <p class="text-beschool-slate leading-relaxed">
+                                Inform many at once → <strong>TV, SNS ads</strong> (wide reach).<br>
+                                Detailed information → <strong>Website</strong> (no limit on volume; any time).<br>
+                                Directly to specific people → <strong>Email, direct messages</strong> (individual delivery).<br>
+                                Word of mouth → <strong>SNS</strong> (users share voluntarily).<br>
+                                In practice, <strong>media are combined</strong>: TV ad → website → SNS.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-beschool-border space-y-2">
+                            <div class="flex items-center gap-2 text-beschool-orange font-black"><i class="fa-solid fa-triangle-exclamation"></i><span>4. Exam traps:</span></div>
+                            <p class="text-beschool-slate leading-relaxed">
+                                • TV is <strong>one-way</strong>, not two-way.<br>
+                                • Radio is <strong>audio only</strong> (no video).<br>
+                                • Spreading rapidly = <strong>SNS</strong>, not newspapers.<br>
+                                • A website normally <strong>needs the Internet</strong>, and does <strong>not</strong> reach users automatically.<br>
+                                • Never “one medium is always enough”: choose by <strong>purpose and target audience</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- 3. BOOK SOLUTIONS TAB -->
+            <!-- ========================================================================= -->
+            <div id="pane-book-solutions" class="space-y-6 hidden">
+                <div class="bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-2xl p-6 sm:p-7 shadow-xs space-y-2">
+                    <div class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-lg text-xs font-black">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Complete model answers for every activity in Lesson 4-1</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black">Solutions to All Textbook Questions (p. 75-80)</h2>
+                    <p class="text-xs sm:text-sm text-orange-50 font-medium leading-relaxed">
+                        Pause &amp; Think, Worked Example, Exam-Style Question [6 marks], Try 1 &amp; 2, Think as an Engineer, In a New Context, Exercises 1-3, and Reflect &amp; Challenge.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-black">
+                        <a href="#sol-pause" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30">Pause &amp; Think</a>
+                        <a href="#sol-worked" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30">Worked Example &amp; Try</a>
+                        <a href="#sol-essay" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30">Exam Essay [6 Marks]</a>
+                        <a href="#sol-engineer" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30">Think as an Engineer</a>
+                        <a href="#sol-exercises" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30">End Exercises</a>
+                    </div>
+                </div>
+
+                <!-- Pause & Think -->
+                <div id="sol-pause" class="scroll-mt bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-4">
+                    <span class="text-xs font-black bg-blue-100 text-blue-800 px-3 py-1 rounded-lg">“Pause &amp; Think” Prompts (p. 77-78)</span>
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-slate-700">
+                            <p class="font-bold text-beschool-navy">Question 1 (p. 77): Which medium would you choose to reach the most people at once, and which to let them respond to you?</p>
+                            <p class="text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 font-bold">Answer: To reach the most people at once, <strong>TV</strong> (or SNS ads), because it reaches many people simultaneously (wide reach). To let them respond, a <strong>two-way</strong> medium: <strong>SNS</strong>, where users can post and share, or a <strong>website</strong> with forms and comments. TV cannot do this, because it is one-way from sender to receiver.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-slate-700">
+                            <p class="font-bold text-beschool-navy">Question 2 (p. 78): For each situation in Try 2, ask first: is the goal wide reach, full detail, spreading, or a direct message?</p>
+                            <p class="text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 font-bold">Answer: Name the goal, then the medium follows: <strong>full detail → website</strong>; <strong>spreading by word of mouth → SNS</strong>; <strong>wide reach with video → TV</strong>; <strong>direct message to specific people → email</strong>. (These are the answers to Try 2 (2) a–d below.)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Worked example -->
+                <div id="sol-worked" class="scroll-mt bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-4">
+                    <span class="text-xs font-black bg-purple-100 text-purple-800 px-3 py-1 rounded-lg">“Worked Example” Solution (p. 77-78)</span>
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <strong class="text-beschool-navy block font-black">(1) Mark each statement with ○ if true or × if false:</strong>
+                            <p>A) A website can present diverse information such as text, images, and video in combination: <strong class="text-emerald-700">○ True</strong> (a strength of websites).</p>
+                            <p>B) TV is a medium that allows two-way interaction with users: <strong class="text-rose-700">× False</strong> (TV is <strong>one-way</strong>, from sender to receiver).</p>
+                            <p>C) SNS is a medium highly effective at spreading information rapidly: <strong class="text-emerald-700">○ True</strong> (correct description of SNS).</p>
+                            <p>D) A website normally can be viewed even without an Internet connection: <strong class="text-rose-700">× False</strong> (a website normally <strong>requires an Internet connection</strong>).</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                            <strong class="text-beschool-navy block font-black">(2) Match each purpose with the most suitable medium [A TV, B Website, C SNS]:</strong>
+                            <p>a) Make detailed information viewable at any time → <strong>B Website</strong>.</p>
+                            <p>b) Have users spread information by word of mouth → <strong>C SNS</strong>.</p>
+                            <p>c) Inform many people at once with video → <strong>A TV</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam-style question -->
+                <div id="sol-essay" class="scroll-mt bg-white rounded-2xl p-6 border-2 border-beschool-orange shadow-xs space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-beschool-border pb-2">
+                        <span class="text-xs font-black bg-beschool-orange text-white px-3 py-1 rounded-lg">Exam-Style Question [6 marks] (p. 78)</span>
+                        <span class="text-xs font-bold text-beschool-navy">Suggested mark scheme</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-orange-50/70 border border-orange-200 font-bold text-beschool-navy text-xs sm:text-sm">
+                        Question: “Explain why an organization might use a website, TV, and SNS together rather than only one, to promote a new service. [6] Refer to: reach, depth, and spreading by word of mouth.”
+                    </div>
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong>1. Reach: TV [2 marks]:</strong> TV reaches many people simultaneously with video and audio, so it makes a large audience aware of the new service quickly. But it is one-way and has limited time, so it cannot give full details or let viewers respond.</div>
+                        <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong>2. Depth: website [2 marks]:</strong> A website has no limit on information volume, can be updated at any time, and can be viewed whenever the user wants, so it holds the detailed information (prices, how to sign up) and allows two-way interaction through forms. But it does not reach people unless they actively access it, so it needs another medium (such as the TV ad) to direct people to it.</div>
+                        <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong>3. Word of mouth: SNS [2 marks]:</strong> SNS spreads information most rapidly because users voluntarily post and share it with their followers, and it is two-way, so people can comment and ask questions. <em>Conclusion:</em> each medium has strengths and constraints, so combining them (TV ad → website → SNS) lets each do what it does best and reaches more people than any one medium alone.</div>
+                    </div>
+                </div>
+
+                <!-- Try 1 & 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-4">
+                    <span class="text-xs font-black bg-emerald-100 text-emerald-800 px-3 py-1 rounded-lg">“Try 1 &amp; 2” Solutions (p. 78)</span>
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                            <strong class="text-beschool-navy block font-black">Try 1:</strong>
+                            <p>1. Two strengths of websites (any two): diverse information such as <strong>text, images, and video can be combined</strong>; information can be <strong>updated at any time</strong>; can be <strong>accessed from almost anywhere</strong> in the world; <strong>two-way interaction</strong> through forms and comments; can be used with <strong>just a browser</strong>, with no app installation.</p>
+                            <p>2. Two constraints of websites (any two): normally <strong>requires an Internet connection</strong> (unless cached); information <strong>does not reach users unless they actively access it</strong>; <strong>display and loading speed may differ</strong> depending on the user's device and network.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                            <strong class="text-beschool-navy block font-black">Try 2:</strong>
+                            <p>(1) The option that is NOT an appropriate characteristic of websites: <strong>B) Information automatically reaches users without them actively accessing it.</strong> (This is the opposite of a website constraint: users must access it themselves. A, C, and D are true strengths.)</p>
+                            <p>(2) Most suitable medium for each situation:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                                <span class="p-2 rounded-lg bg-white border border-blue-200">a) Detailed specifications and usage of a new product, available at any time → <strong class="text-blue-800">B Website</strong></span>
+                                <span class="p-2 rounded-lg bg-white border border-purple-200">b) Users spread information about a new product by word of mouth → <strong class="text-purple-800">C SNS</strong></span>
+                                <span class="p-2 rounded-lg bg-white border border-rose-200">c) Deliver video of a new product to many people at once → <strong class="text-rose-800">A TV</strong></span>
+                                <span class="p-2 rounded-lg bg-white border border-emerald-200">d) Send campaign information directly to existing customers → <strong class="text-emerald-800">D Email</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Think as an engineer & new context -->
+                <div id="sol-engineer" class="scroll-mt bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-4">
+                    <span class="text-xs font-black bg-amber-100 text-amber-900 px-3 py-1 rounded-lg">“Think as an Engineer — Investigate &amp; Decide” and “In a New Context” (p. 78-79)</span>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2 text-slate-700">
+                        <p class="font-bold text-beschool-navy">Think as an Engineer (a public library announcing a new free reading program) — model answer:</p>
+                        <p><strong>1 · Collect data:</strong> Survey ten classmates or family members and record the results in a table, for example: printed poster 3, Facebook 4, WhatsApp 2, local radio 1. In this sample the most common channel is <strong>Facebook (SNS)</strong>. (Your own numbers will differ; what matters is a clear table and naming the most common channel.)</p>
+                        <p><strong>2 · Analyze the audience</strong> (website as the main channel):</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-[11px] sm:text-xs border border-slate-200 rounded-lg overflow-hidden min-w-[480px] bg-white">
+                                <thead class="bg-slate-100 font-black text-beschool-navy"><tr><th class="p-2">Group</th><th class="p-2">Benefit</th><th class="p-2">Drawback</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 font-bold">Family with no home Internet</td><td class="p-2">Can read full details at a library computer or on a phone when they do get access.</td><td class="p-2">Normally needs an Internet connection, so the message may never reach them.</td></tr>
+                                    <tr><td class="p-2 font-bold">Student</td><td class="p-2">Full details at any time; can sign up through a form (two-way).</td><td class="p-2">Will not see it unless they actively visit the site.</td></tr>
+                                    <tr><td class="p-2 font-bold">Librarian</td><td class="p-2">Can update the schedule at any time and collect registrations through a form.</td><td class="p-2">People must be directed to the site by another medium; loading may be slow on old devices.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p><strong>3 · Decide:</strong> ☑ <strong>Combine media by purpose</strong> (not “use one medium only”). Plan: <strong>printed posters</strong> in the library, schools, and shops plus <strong>local radio</strong> for wide, offline reach; a <strong>Facebook / WhatsApp post</strong> for fast spreading by word of mouth; and the <strong>website</strong> for full details and a sign-up form. <strong>Reason 1:</strong> the survey shows people notice announcements in different places, so no single medium reaches everyone. <strong>Reason 2:</strong> families without home Internet cannot be reached by a website alone, so an offline medium is needed. <strong>Agreed in pairs (single best medium for families who may not be online):</strong> the <strong>printed poster</strong> (or local radio), because it reaches them where they already are without needing the Internet.</p>
+
+                        <p class="font-bold text-beschool-navy pt-2">In a New Context (a hospital announcing new opening hours and letting patients ask questions):</p>
+                        <p><strong>To reach many people quickly: SNS</strong> (posts on the hospital's page), because it spreads information rapidly and users share it with family and friends. (TV or radio also reach many at once.) <strong>For two-way interaction: the website</strong> with a contact or question form (or SNS comments), because patients can send their questions and the hospital can reply. A printed notice at the hospital entrance also helps patients who are not online.</p>
+                    </div>
+                </div>
+
+                <!-- Exercises -->
+                <div id="sol-exercises" class="scroll-mt bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-4">
+                    <span class="text-xs font-black bg-beschool-navy text-white px-3 py-1 rounded-lg">End Exercises &amp; Reflect and Challenge (p. 80)</span>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2 text-slate-700">
+                        <p><strong>Exercise 1 (self-quiz):</strong> Cover the Point! section and recall in order: (1) the comparison table of the five media (information conveyed, characteristics, one-way / two-way); (2) the five strengths and three constraints of websites; (3) the purpose → medium table, and combining media. Use the flashcards in the Revision tab.</p>
+                        <p><strong>Exercise 2 — Fill in the blanks:</strong> (a) <strong>Internet</strong>, (b) <strong>access</strong>, (c) <strong>multiple</strong>.</p>
+                        <p><strong>Exercise 3 (1) — Characteristics of media:</strong> <strong>C) SNS is a medium that allows users to post and share information.</strong> (A is wrong: radio conveys audio only. B is wrong: spreading rapidly describes SNS, not newspapers. D is wrong: TV is one-way.)</p>
+                        <p><strong>Exercise 3 (2) — Choice of media:</strong> <strong>C) It is important to choose the most suitable medium according to the purpose and target audience.</strong> (A, B, and D all claim one medium is enough, which contradicts the lesson.)</p>
+                        <p class="pt-2 border-t border-slate-200"><strong>Reflect (model answer):</strong> I trust the <strong>news website of a well-known organization</strong> most for important news, because it can be updated at any time with full details and I can check its source, while a message forwarded on SNS spreads fast but may not be checked. (Any reasoned answer is accepted.)</p>
+                        <p><strong>Challenge (model answer):</strong> Media mix for a school event without TV: <strong>printed posters</strong> at school (everyone passes them, no Internet needed), the <strong>school website</strong> for the full program and a registration form, the school's <strong>SNS page / WhatsApp groups</strong> to spread it by word of mouth, and an <strong>email or message to parents</strong> for direct delivery. <strong>Audience it might still miss:</strong> grandparents or relatives who do not use the Internet and never visit the school, because every channel in the mix is either online or inside the school building.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- 4. QUIZ TAB -->
+            <!-- ========================================================================= -->
+            <div id="pane-questions" class="space-y-6 hidden">
+                <div class="max-w-3xl mx-auto bg-white rounded-2xl p-5 sm:p-8 border border-beschool-border shadow-xs space-y-6">
+                    <div class="border-b border-beschool-border pb-4 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] font-black bg-orange-100 text-beschool-orange px-2.5 py-0.5 rounded-md">Self-marking interactive exam</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">Lesson 4-1 Question Bank (50 questions)</h3>
+                        </div>
+                        <div class="text-right font-mono shrink-0">
+                            <span class="text-xs text-beschool-muted block font-bold">Question</span>
+                            <span class="text-base font-black text-beschool-orange">
+                                <span id="activeQIndex">1</span> / <span id="totalQCount">50</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-beschool-border">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-black text-beschool-slate">
+                                <i class="fa-solid fa-list-check mr-1 text-beschool-orange"></i> Jump to question:
+                            </span>
+                            <span class="text-[10px] text-beschool-muted font-bold" id="quizAnsweredBadge">Answered: 0 / 50</span>
+                        </div>
+                        <div id="quickNavGrid" class="grid grid-cols-10 gap-1.5 text-center">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <div id="quizContainer" class="space-y-4">
+                        <!-- Injected by JS -->
+                    </div>
+
+                    <div class="pt-4 border-t border-beschool-border flex items-center justify-between gap-2">
+                        <button id="btnPrevQ" onclick="prevQuestion()" class="px-4 py-2 rounded-xl text-xs font-bold text-beschool-slate hover:bg-slate-100 transition hidden">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Previous
+                        </button>
+                        <div class="flex-1"></div>
+                        <button id="btnNextQ" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-beschool-orange hover:bg-beschool-orangeDark text-white text-xs sm:text-sm font-black transition flex items-center gap-1.5 shadow-xs">
+                            <span>Next</span>
+                            <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+
+                    <div id="quizScoreboard" class="hidden text-center py-6 space-y-5 bg-slate-50 rounded-2xl border border-beschool-border p-4 sm:p-6">
+                        <div id="scoreIconContainer" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-sm">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h4 class="text-xl sm:text-2xl font-black text-beschool-navy">Assessment Complete!</h4>
+                        <p class="text-sm font-black text-beschool-orange">
+                            Student: <span id="quizStudentNameDisplay">Student</span>
+                        </p>
+                        <p id="quizScoreText" class="text-sm font-bold text-beschool-slate"></p>
+                        <div id="motivationCard" class="max-w-xl mx-auto p-4 sm:p-5 rounded-2xl border text-left space-y-2 shadow-xs transition"></div>
+                        <div class="max-w-xl mx-auto bg-white p-3 rounded-xl border border-beschool-border text-xs text-beschool-slate space-y-1">
+                            <p id="quizStatsDetails"></p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-3 pt-2">
+                            <button onclick="resetQuizEngine()" class="px-5 py-2.5 rounded-xl bg-beschool-orange hover:bg-beschool-orangeDark text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-xs">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>Retake Full Exam</span>
+                            </button>
+                            <button onclick="switchNavTab('study')" class="px-5 py-2.5 rounded-xl bg-white border border-beschool-border text-beschool-navy text-xs sm:text-sm font-bold hover:bg-slate-100 transition flex items-center gap-2">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Review Lesson Explanation</span>
+                            </button>
+                        </div>
+                        <div class="pt-6 border-t border-beschool-border text-left space-y-4">
+                            <h5 class="text-sm sm:text-base font-black text-beschool-navy flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-check text-beschool-orange"></i>
+                                <span>Detailed review of all 50 questions:</span>
+                            </h5>
+                            <div id="quizReviewList" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="bg-white border-t border-beschool-border py-8 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+                <div class="flex flex-col items-center md:items-start leading-tight select-none">
+                    <div dir="ltr" class="flex items-baseline font-black text-2xl sm:text-3xl tracking-tight leading-none">
+                        <span class="text-beschool-orange font-black">be</span><span class="text-beschool-orange font-black">;</span><span class="text-beschool-navy font-black">school</span>
+                    </div>
+                    <span class="text-xs sm:text-sm font-black text-beschool-navy mt-1">مدرسة البرمجة</span>
+                    <span class="text-[11px] text-beschool-muted mt-1">Lesson 4-1: Types and Characteristics of Media • 2nd Secondary Grade</span>
+                </div>
+                <span class="text-[11px] text-beschool-muted">© 2026/2027 be;school</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let currentStudentName = "";
+
+        function goToNameEntryScreen() {
+            document.getElementById('screen-landing').classList.add('hidden');
+            const nameScreen = document.getElementById('screen-name-entry');
+            nameScreen.classList.remove('hidden');
+            const input = document.getElementById('studentNameInput');
+            if (input) input.focus();
+        }
+
+        function goToLandingScreen() {
+            document.getElementById('screen-name-entry').classList.add('hidden');
+            document.getElementById('screen-landing').classList.remove('hidden');
+        }
+
+        function startPlatformWithStudentName() {
+            const input = document.getElementById('studentNameInput');
+            const errAlert = document.getElementById('nameErrorAlert');
+            const val = input ? input.value.trim() : "";
+            if (!val) {
+                if (errAlert) errAlert.classList.remove('hidden');
+                if (input) input.focus();
+                return;
+            }
+            if (errAlert) errAlert.classList.add('hidden');
+            currentStudentName = val;
+            document.getElementById('headerStudentName').innerText = currentStudentName;
+            document.getElementById('quizStudentNameDisplay').innerText = currentStudentName;
+            document.getElementById('screen-name-entry').classList.add('hidden');
+            document.getElementById('screen-main-platform').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function exitToLanding() {
+            document.getElementById('screen-main-platform').classList.add('hidden');
+            document.getElementById('screen-name-entry').classList.add('hidden');
+            document.getElementById('screen-landing').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchNavTab(targetTab) {
+            ['study', 'revision', 'book-solutions', 'questions'].forEach(t => {
+                document.getElementById('pane-' + t).classList.add('hidden');
+                document.getElementById('tabNav-' + t).classList.remove('active');
+            });
+            document.getElementById('pane-' + targetTab).classList.remove('hidden');
+            const btn = document.getElementById('tabNav-' + targetTab);
+            btn.classList.add('active');
+            btn.scrollIntoView({ block: 'nearest', inline: 'center' });
+            window.scrollTo({ top: 120, behavior: 'smooth' });
+        }
+
+        function escapeHtml(s) {
+            return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ===================== Part 1: media explorer =====================
+        const mediaData = [
+            { n: "TV", icon: "fa-tv", col: "rose", info: "Video + audio", way: "One-way", sense: "Sight and hearing", str: "Reaches many people simultaneously.", con: "One-way: viewers cannot reply through it; you watch when it is broadcast.", ex: "A national campaign announced during a football match." },
+            { n: "Radio", icon: "fa-radio", col: "amber", info: "Audio", way: "One-way", sense: "Hearing only", str: "Can be received almost anywhere and alongside other tasks (driving, cooking).", con: "Sound only: no pictures, no video, no text to keep.", ex: "Traffic news heard while driving." },
+            { n: "Newspaper", icon: "fa-newspaper", col: "slate", info: "Text + images", way: "One-way", sense: "Sight", str: "Remains physically as a printed medium; can be read without an Internet connection.", con: "Cannot be updated once printed; one-way.", ex: "A printed notice of exam dates kept on the fridge." },
+            { n: "Website", icon: "fa-globe", col: "blue", info: "Text + images + video + audio", way: "Basically one-way, two-way possible (forms, comments)", sense: "Sight and hearing", str: "Combines diverse information, updated at any time, accessed from almost anywhere.", con: "Normally needs the Internet; only reaches those who actively access it.", ex: "A school site with the full timetable and a registration form." },
+            { n: "SNS", icon: "fa-share-nodes", col: "purple", info: "Text + images + video + audio", way: "Two-way", sense: "Sight and hearing", str: "Highly effective at spreading information rapidly; users post and share.", con: "Posts move fast and can be missed or shared without being checked.", ex: "A post about a new café shared by hundreds of followers in one evening." }
+        ];
+        function selectMedium(i) {
+            document.querySelectorAll('.media-btn').forEach((b, k) => {
+                b.classList.toggle('border-beschool-orange', k === i);
+                b.classList.toggle('bg-orange-50', k === i);
+                b.classList.toggle('ring-2', k === i);
+                b.classList.toggle('ring-orange-200', k === i);
+            });
+            const m = mediaData[i];
+            const twoWay = m.way !== "One-way";
+            document.getElementById('mediumDetail').innerHTML = `
+                <p class="font-black text-beschool-navy mb-2"><i class="fa-solid ${m.icon} text-beschool-orange mr-1"></i> ${m.n}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs mb-2">
+                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-beschool-navy">Information conveyed:</strong> ${m.info}</div>
+                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-beschool-navy">Appeals to:</strong> ${m.sense}</div>
+                    <div class="p-2.5 rounded-lg ${twoWay ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'} border"><strong>Direction:</strong> ${m.way}</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong class="text-emerald-800"><i class="fa-solid fa-thumbs-up mr-1"></i> Strength:</strong> ${m.str}</div>
+                    <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200"><strong class="text-rose-800"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Constraint:</strong> ${m.con}</div>
+                </div>
+                <p class="mt-2 text-[11px] font-bold text-beschool-muted"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Example: ${m.ex}</p>`;
+        }
+
+        // One-way / two-way lab
+        const wayItems = [["TV", "one"], ["Radio", "one"], ["Newspaper", "one"], ["SNS", "two"], ["Website with forms and comments", "two"]];
+        const wayNames = { one: "One-way", two: "Two-way" };
+        let wayAnswers = [];
+        function renderChoiceLab(items, answers, names, cols, fnName, labId, scoreId) {
+            const html = items.map((it, i) => {
+                const ans = answers[i];
+                const done = ans !== null;
+                const ok = ans === it[1];
+                const btn = (k, col) => {
+                    let cls = `bg-white border-slate-200 text-beschool-slate hover:border-${col}-400`;
+                    if (done && k === it[1]) cls = `bg-${col}-600 border-${col}-600 text-white`;
+                    else if (done && k === ans && !ok) cls = 'bg-rose-100 border-rose-400 text-rose-800 line-through';
+                    return `<button ${done ? 'disabled' : ''} onclick="${fnName}(${i}, '${k}')" class="px-2 sm:px-3 py-1.5 rounded-lg border-2 text-[11px] font-black transition ${cls}">${names[k]}</button>`;
+                };
+                return `<div class="p-2.5 rounded-xl bg-white border ${done ? (ok ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-beschool-navy">${done ? (ok ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>' : '<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i>') : ''}${it[0]}</span>
+                    <div class="flex gap-1.5 shrink-0">${Object.keys(names).map(k => btn(k, cols[k])).join('')}</div>
+                </div>`;
+            }).join('');
+            document.getElementById(labId).innerHTML = html;
+            const score = answers.filter((a, i) => a === items[i][1]).length;
+            const answered = answers.filter(a => a !== null).length;
+            document.getElementById(scoreId).innerHTML = `Score: ${score} / ${items.length}` + (answered === items.length ? (score === items.length ? ' <span class="text-emerald-700">— Perfect! 🎉</span>' : ' <span class="text-amber-700">— Check the table above and try again.</span>') : '');
+        }
+        function renderWay() { renderChoiceLab(wayItems, wayAnswers, wayNames, { one: 'rose', two: 'emerald' }, 'answerWay', 'wayLab', 'wayScore'); }
+        function answerWay(i, k) { wayAnswers[i] = k; renderWay(); }
+        function resetWay() { wayAnswers = new Array(wayItems.length).fill(null); renderWay(); }
+
+        // ===================== Part 2: strength or constraint =====================
+        const scItems = [
+            ["Text, images, and video can be combined on one page", "s"],
+            ["It normally needs an Internet connection", "c"],
+            ["The opening hours can be changed at any time", "s"],
+            ["People only see it if they choose to visit it", "c"],
+            ["Visitors can send questions through a form", "s"],
+            ["It loads slowly on an old phone with a weak network", "c"],
+            ["Someone in another country can open it", "s"],
+            ["Opens in any browser, no app to install", "s"]
+        ];
+        const scNames = { s: "Strength", c: "Constraint" };
+        let scAnswers = [];
+        function renderSC() { renderChoiceLab(scItems, scAnswers, scNames, { s: 'emerald', c: 'rose' }, 'answerSC', 'scLab', 'scScore'); }
+        function answerSC(i, k) { scAnswers[i] = k; renderSC(); }
+        function resetSC() { scAnswers = new Array(scItems.length).fill(null); renderSC(); }
+        const _twSafelist = "bg-rose-600 border-rose-600 bg-emerald-600 border-emerald-600 hover:border-rose-400 hover:border-emerald-400 border-slate-200 border-rose-200 border-amber-200 border-blue-200 border-purple-200 text-slate-700";
+
+        // ===================== Part 3: media matcher =====================
+        const matchItems = [
+            { t: "A phone company wants to show a video of its new phone to millions of people at the same moment.", a: "tv", g: "Wide reach (with video)", why: "TV reaches many people simultaneously with video and audio." },
+            { t: "A shop wants the full specifications and user guide of a product to be available to anyone, at any time.", a: "web", g: "Full detail", why: "A website has no limit on information volume and can be viewed at any time." },
+            { t: "A café wants its customers to share photos of a new drink with their friends.", a: "sns", g: "Spread by word of mouth", why: "On SNS, users voluntarily share and spread information." },
+            { t: "A gym wants to send a renewal offer only to its existing members.", a: "email", g: "Direct to specific people", why: "Email (or direct messages) can be delivered individually to specific people." },
+            { t: "A university wants to publish all admission rules, fees, and an application form.", a: "web", g: "Full detail + two-way", why: "A website holds unlimited detail and allows two-way interaction through forms." },
+            { t: "A charity wants a short appeal to spread as fast as possible, with people reposting it.", a: "sns", g: "Spread rapidly", why: "SNS is highly effective at spreading information rapidly." },
+            { t: "A bank must tell each customer personally that their card will expire next month.", a: "email", g: "Direct to specific people", why: "This message is for specific individuals, so email is the right choice." },
+            { t: "The government wants the whole country to see a video about a new vaccination campaign tonight.", a: "tv", g: "Inform many at once", why: "TV gives wide reach to many people at once with video." }
+        ];
+        const matchNames = { tv: "TV", web: "Website", sns: "SNS", email: "Email" };
+        let matchIdx = 0, matchScore = 0, matchDone = [];
+        function renderMatch() {
+            const m = matchItems[matchIdx];
+            document.getElementById('matchIdx').innerText = matchIdx + 1;
+            document.getElementById('matchTotal').innerText = matchItems.length;
+            document.getElementById('matchScore').innerText = matchScore;
+            document.getElementById('matchGoal').innerText = 'Goal: ?';
+            document.getElementById('matchText').innerHTML = `<i class="fa-solid fa-bullhorn text-beschool-orange mr-1"></i> ${m.t}`;
+            const fb = document.getElementById('matchFeedback');
+            fb.className = 'p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 font-bold';
+            fb.innerText = 'Ask first: is the goal wide reach, full detail, spreading, or a direct message?';
+        }
+        function answerMatch(k) {
+            const m = matchItems[matchIdx];
+            const ok = k === m.a;
+            if (!matchDone[matchIdx]) { matchDone[matchIdx] = true; if (ok) matchScore++; }
+            document.getElementById('matchScore').innerText = matchScore;
+            document.getElementById('matchGoal').innerText = 'Goal: ' + m.g;
+            const fb = document.getElementById('matchFeedback');
+            fb.className = `p-3 rounded-xl border text-xs font-bold ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}`;
+            fb.innerHTML = `<i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1"></i> ${ok ? 'Correct!' : 'Not the best choice. The answer is ' + matchNames[m.a] + '.'} ${m.why}`;
+        }
+        function nextMatch() {
+            matchIdx = (matchIdx + 1) % matchItems.length;
+            if (matchIdx === 0) { matchScore = 0; matchDone = []; }
+            renderMatch();
+        }
+
+        // ===================== Part 4: combo simulator =====================
+        const comboSteps = [
+            { on: "tv", arr: null, t: "① TV commercial: wide reach", d: "A 30-second ad for the new phone appears on TV. <strong>Millions</strong> see it at the same moment, but TV is <strong>one-way</strong> and too short for full details. The ad ends with: “Visit our website.”" },
+            { on: "web", arr: 1, t: "② Website: full detail", d: "Viewers who are interested visit the <strong>website</strong>. There is <strong>no limit on information volume</strong>: specifications, prices, videos, and an order form (<strong>two-way</strong>). The page invites them to share it on SNS." },
+            { on: "sns", arr: 2, t: "③ SNS: word of mouth", d: "Buyers post photos and share the page on <strong>SNS</strong>. Their friends see it, comment, and share again, so the news <strong>spreads rapidly</strong>, and some of those friends visit the website too. Each medium did what it does best!" }
+        ];
+        let comboStep = 0;
+        function comboRender() {
+            ['tv', 'web', 'sns'].forEach(k => document.getElementById('combo-' + k).classList.remove('lit'));
+            [1, 2].forEach(a => document.getElementById('comboArr-' + a).classList.remove('lit'));
+            const panel = document.getElementById('comboPanel');
+            const btn = document.getElementById('comboNextBtn');
+            document.getElementById('comboStepLbl').innerText = `Step ${comboStep} / 3`;
+            if (comboStep === 0) {
+                panel.innerHTML = `<p class="text-slate-600 font-bold"><i class="fa-solid fa-hand-pointer text-beschool-orange mr-1"></i> Press <strong>Start</strong> to follow how one campaign passes from TV to a website to SNS.</p>`;
+                btn.innerHTML = `Start <i class="fa-solid fa-play ml-1"></i>`;
+                return;
+            }
+            const s = comboSteps[comboStep - 1];
+            for (let i = 0; i < comboStep; i++) document.getElementById('combo-' + comboSteps[i].on).classList.add('lit');
+            if (s.arr) document.getElementById('comboArr-' + s.arr).classList.add('lit');
+            panel.innerHTML = `<h4 class="font-black text-beschool-navy">${s.t}</h4><p class="text-slate-700 leading-relaxed">${s.d}</p>`;
+            btn.innerHTML = comboStep === 3 ? `Done <i class="fa-solid fa-check ml-1"></i>` : `Next step <i class="fa-solid fa-arrow-right ml-1"></i>`;
+        }
+        function comboNext() { if (comboStep < 3) { comboStep++; comboRender(); } }
+        function comboReset() { comboStep = 0; comboRender(); }
+
+        // Media-mix planner
+        const mixMedia = [
+            { k: "tv", n: "TV", icon: "fa-tv" },
+            { k: "radio", n: "Radio", icon: "fa-radio" },
+            { k: "paper", n: "Poster / paper", icon: "fa-newspaper" },
+            { k: "web", n: "Website", icon: "fa-globe" },
+            { k: "sns", n: "SNS", icon: "fa-share-nodes" },
+            { k: "email", n: "Email / DM", icon: "fa-envelope" }
+        ];
+        const mixGoals = [
+            { n: "Inform many people at once (wide reach)", by: ["tv", "radio", "sns"] },
+            { n: "Provide full, detailed information", by: ["web"] },
+            { n: "Spread by word of mouth", by: ["sns"] },
+            { n: "Deliver directly to specific people (registered readers)", by: ["email"] },
+            { n: "Let people respond and sign up (two-way)", by: ["web", "sns"] },
+            { n: "Reach families with no home Internet", by: ["paper", "radio", "tv"] }
+        ];
+        let mixOn = { web: true };
+        function toggleMix(k) { mixOn[k] = !mixOn[k]; renderMix(); }
+        function renderMix() {
+            document.getElementById('mixToggles').innerHTML = mixMedia.map(m => `
+                <button onclick="toggleMix('${m.k}')" class="p-2 rounded-xl border-2 font-black transition ${mixOn[m.k] ? 'bg-beschool-orange border-beschool-orange text-white' : 'bg-white border-slate-200 text-beschool-slate hover:border-orange-300'}">
+                    <i class="fa-solid ${m.icon} mr-1"></i>${m.n}
+                </button>`).join('');
+            let covered = 0;
+            document.getElementById('mixGoals').innerHTML = mixGoals.map(g => {
+                const by = g.by.filter(k => mixOn[k]);
+                const ok = by.length > 0;
+                if (ok) covered++;
+                return `<div class="p-2.5 rounded-xl border ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-white border-slate-200 text-slate-500'} font-bold flex items-start gap-2">
+                    <i class="fa-solid ${ok ? 'fa-circle-check text-emerald-600' : 'fa-circle text-slate-300'} mt-0.5"></i>
+                    <span>${g.n}${ok ? ` <span class="text-[10px] font-black text-emerald-700">(${by.map(k => mixMedia.find(m => m.k === k).n).join(', ')})</span>` : ''}</span>
+                </div>`;
+            }).join('');
+            const count = Object.values(mixOn).filter(Boolean).length;
+            const v = document.getElementById('mixVerdict');
+            if (covered === mixGoals.length) {
+                v.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900';
+                v.innerHTML = `<i class="fa-solid fa-trophy mr-1"></i> All ${mixGoals.length} goals covered with ${count} media. That is the lesson: combine media so each does what it does best.`;
+            } else {
+                v.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900';
+                v.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> ${covered} / ${mixGoals.length} goals covered. ${count <= 1 ? 'One medium alone cannot do everything. ' : ''}Switch on more media to cover the grey goals.`;
+            }
+        }
+
+        // ===================== Part 5: audience analysis =====================
+        const audData = [
+            { n: "A family with no home Internet", b: "When they can get online (a library computer, a relative's phone), the website gives them the full details.", d: "A website normally needs an Internet connection and only reaches those who actively access it, so the message may never reach them.", m: "Printed poster or newspaper notice, local radio." },
+            { n: "A student", b: "Can see the full program at any time and sign up through an online form (two-way).", d: "Will not see it unless they decide to visit the site; students notice SNS posts more quickly.", m: "SNS post or WhatsApp group, linking to the website." },
+            { n: "The librarian", b: "Can update the schedule at any time and collect registrations through a form, with no printing cost.", d: "A website does not push the news out: people must be directed to it by another medium, and some visitors' devices load it slowly.", m: "Website as the detailed hub, plus posters and SNS to bring people to it." }
+        ];
+        function selectAudience(i) {
+            document.querySelectorAll('.aud-btn').forEach((b, k) => {
+                b.classList.toggle('border-beschool-orange', k === i);
+                b.classList.toggle('bg-orange-50', k === i);
+                b.classList.toggle('ring-2', k === i);
+                b.classList.toggle('ring-orange-200', k === i);
+            });
+            const a = audData[i];
+            document.getElementById('audDetail').innerHTML = `
+                <p class="font-black text-beschool-navy mb-2">Website as the main channel, for: ${a.n}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                    <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong class="text-emerald-800"><i class="fa-solid fa-thumbs-up mr-1"></i> Benefit:</strong> ${a.b}</div>
+                    <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200"><strong class="text-rose-800"><i class="fa-solid fa-thumbs-down mr-1"></i> Drawback:</strong> ${a.d}</div>
+                    <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200"><strong class="text-blue-800"><i class="fa-solid fa-lightbulb mr-1"></i> Better reached by:</strong> ${a.m}</div>
+                </div>`;
+        }
+
+        // ===================== Flashcards =====================
+        const flashcards = [
+            { term: "TV", def: "Video + audio. Reaches many people simultaneously; appeals to sight and hearing. One-way, from sender to receiver.", tag: "bg-rose-100 text-rose-800", back: "bg-rose-900" },
+            { term: "Radio", def: "Audio only. Appeals only to hearing; can be received almost anywhere and alongside other tasks. One-way.", tag: "bg-amber-100 text-amber-800", back: "bg-amber-800" },
+            { term: "Newspaper", def: "Text + images. Remains physically as a printed medium; can be read without an Internet connection. One-way.", tag: "bg-slate-200 text-slate-800", back: "bg-slate-800" },
+            { term: "Website", def: "Text + images + video + audio combined; updated at any time. Basically one-way, but two-way through forms and comments.", tag: "bg-blue-100 text-blue-800", back: "bg-blue-900" },
+            { term: "SNS", def: "Social networking services. Highly effective at spreading information rapidly; users post and share. Two-way.", tag: "bg-purple-100 text-purple-800", back: "bg-purple-900" },
+            { term: "One-way vs Two-way", def: "One-way: from sender to receiver only (TV, radio, newspaper). Two-way: users can respond and share (SNS; websites via forms).", tag: "bg-sky-100 text-sky-800", back: "bg-sky-900" },
+            { term: "Website: Strengths vs Constraints", def: "Strengths: diverse, updatable, global, two-way, browser only. Constraints: needs Internet; users must seek it; speed varies by device and network.", tag: "bg-emerald-100 text-emerald-800", back: "bg-emerald-900" },
+            { term: "Choosing & Combining", def: "Many at once → TV, SNS ads. Detail → website. Specific people → email, DM. Word of mouth → SNS. In practice, combine: TV ad → website → SNS.", tag: "bg-orange-100 text-orange-800", back: "bg-beschool-orange" }
+        ];
+
+        function renderFlashcards() {
+            document.getElementById('flashcardsGrid').innerHTML = flashcards.map((c, i) => `
+                <div class="flashcard perspective-1000 h-48 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner relative w-full h-full transform-style-3d">
+                        <div class="backface-hidden absolute inset-0 bg-slate-50 rounded-2xl p-5 border border-beschool-border flex flex-col items-center justify-center text-center shadow-xs">
+                            <span class="text-[10px] font-black ${c.tag} px-2 py-0.5 rounded-full mb-2">Term ${i + 1}</span>
+                            <h4 class="font-extrabold text-base text-beschool-navy">${c.term}</h4>
+                            <span class="text-[11px] text-beschool-muted mt-3"><i class="fa-solid fa-arrows-rotate mr-1"></i> Click to flip</span>
+                        </div>
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 ${c.back} text-white rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+                            <p class="text-xs leading-relaxed text-white/90">${c.def}</p>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+
+        // ===================== Summary: copy & listen =====================
+        const summaryString = `Lesson 4-1 Summary: Types and Characteristics of Media
+be;school — School of Programming
+
+1. The five media:
+- TV: video + audio; reaches many people simultaneously; sight and hearing; one-way.
+- Radio: audio only; received almost anywhere and alongside other tasks; one-way.
+- Newspaper: text + images; remains physically in print; readable without the Internet; one-way.
+- Website: text + images + video + audio combined; updated at any time; basically one-way but two-way through forms and comments.
+- SNS: text + images + video + audio; spreads information most rapidly; users post and share; two-way.
+2. Website strengths: (1) combines diverse information, (2) updated at any time, (3) accessed from almost anywhere, (4) two-way through forms and comments, (5) just a browser, no app installation.
+   Website constraints: (1) normally needs an Internet connection (unless cached), (2) does not reach users unless they actively access it, (3) display and loading speed differ by device and network.
+3. Choosing media by purpose: many people at once -> TV, SNS ads (wide reach); detailed information -> website (no limit on volume, any time); specific people -> email, direct messages (individual delivery); word of mouth -> SNS (users share voluntarily).
+4. In practice, multiple media are combined: a TV commercial directs viewers to a website, and the website encourages spreading through SNS.
+Key takeaway: no medium is best for everything — match the medium to the purpose and audience, and combine media so each does what it does best.`;
+
+        function copySummaryText() {
+            const done = () => {
+                const label = document.getElementById('copyBtnLabel');
+                label.innerText = "Copied!";
+                setTimeout(() => { label.innerText = "Copy Summary"; }, 2000);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(summaryString).then(done).catch(fallbackCopy);
+            } else { fallbackCopy(); }
+            function fallbackCopy() {
+                const temp = document.createElement('textarea');
+                temp.value = summaryString;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                done();
+            }
+        }
+
+        let isTTSActive = false;
+        let preferredVoice = null;
+        function detectEnglishVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            preferredVoice = voices.find(v => /en-(US|GB)/i.test(v.lang) && /Google|Natural|Samantha|Daniel/i.test(v.name))
+                          || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'))
+                          || null;
+        }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = detectEnglishVoice;
+            detectEnglishVoice();
+        }
+        function resetTTSUI() {
+            isTTSActive = false;
+            document.getElementById('ttsIcon').className = "fa-solid fa-volume-high";
+            document.getElementById('ttsLabel').innerText = "Listen to Summary 🎙️";
+        }
+        function readSummaryAloud() {
+            if (!('speechSynthesis' in window)) return;
+            if (isTTSActive) { window.speechSynthesis.cancel(); resetTTSUI(); return; }
+            window.speechSynthesis.cancel();
+            const speech = "Lesson four dash one summary: types and characteristics of media, from be school. " +
+                "First: the five media. TV uses video and audio, reaches many people at the same time, and is one-way. " +
+                "Radio is audio only, can be received almost anywhere and while doing other tasks, and is one-way. " +
+                "A newspaper uses text and images, stays on paper, can be read without the Internet, and is one-way. " +
+                "A website combines text, images, video, and audio, can be updated at any time, and is basically one-way, but allows two-way interaction through forms and comments. " +
+                "SNS spreads information the fastest, lets users post and share, and is two-way. " +
+                "Second: a website's strengths are combining diverse information, updating at any time, being accessed from almost anywhere, two-way interaction, and needing just a browser. Its constraints are that it normally needs an Internet connection, it does not reach users unless they actively access it, and its speed depends on the device and network. " +
+                "Third: choose by purpose. To inform many people at once, use TV or SNS ads. For detailed information, use a website. To reach specific people, use email or direct messages. To spread by word of mouth, use SNS. " +
+                "Remember: no medium is best for everything. Match the medium to the purpose and audience, and combine media so each does what it does best.";
+            const utter = new SpeechSynthesisUtterance(speech);
+            utter.lang = 'en-US';
+            utter.rate = 1.1;
+            if (!preferredVoice) detectEnglishVoice();
+            if (preferredVoice) utter.voice = preferredVoice;
+            utter.onend = resetTTSUI;
+            utter.onerror = resetTTSUI;
+            window.speechSynthesis.speak(utter);
+            isTTSActive = true;
+            document.getElementById('ttsIcon').className = "fa-solid fa-pause text-beschool-orange";
+            document.getElementById('ttsLabel').innerText = "Stop listening";
+        }
+
+        // ===================== 50-question bank (textbook-based, balanced answer positions) =====================
+        const quizBank = [
+            // ---- Media characteristics ----
+            ["Media Characteristics", "Which medium conveys information through video + audio and reaches many people simultaneously?", ["TV", "Radio", "Newspaper", "Email"], 0, "Textbook table: TV = video + audio, reaches many people at once."],
+            ["Media Characteristics", "Which medium appeals ONLY to hearing?", ["TV", "Radio", "Website", "SNS"], 1, "Radio conveys audio only."],
+            ["Media Characteristics", "Which medium remains physically as a printed medium and can be read without an Internet connection?", ["SNS", "Website", "Newspaper", "TV"], 2, "Newspaper = printed, lasts on paper, no Internet needed."],
+            ["Media Characteristics", "Which medium is highly effective at spreading information rapidly, letting users post and share?", ["Radio", "Newspaper", "TV", "SNS"], 3, "SNS spreads news the fastest of all and is two-way."],
+            ["Media Characteristics", "What does ‘one-way’ mean in this lesson?", ["Users can respond and share", "Information goes from sender to receiver only", "Information is only in text", "The medium needs the Internet"], 1, "Key term: one-way = from sender to receiver only."],
+            ["Media Characteristics", "What does ‘two-way’ mean in this lesson?", ["Users can respond and share", "It is shown on two channels", "It uses both text and images", "It is printed on both sides"], 0, "Key term: two-way = users can respond and share."],
+            ["Media Characteristics", "Which medium can be received almost anywhere and alongside other tasks, such as driving?", ["Newspaper", "Website", "Radio", "Email"], 2, "Radio: received almost anywhere, while doing other things."],
+            ["Media Characteristics", "What information does a newspaper convey?", ["Video + audio", "Audio only", "Text + images + video", "Text + images"], 3, "Newspaper = text + images."],
+            ["Media Characteristics", "How does the textbook describe the direction of a website?", ["Always two-way only", "Basically one-way, but two-way is possible through forms, comments, etc.", "One-way only, with no interaction", "It has no direction"], 1, "Website: basically one-way, but two-way through forms and comments."],
+            ["Media Characteristics", "Which of these media is two-way?", ["SNS", "TV", "Radio", "Newspaper"], 0, "Only SNS (and websites through forms) are two-way; TV, radio, and newspaper are one-way."],
+            ["Media Characteristics", "TV appeals to which senses?", ["Hearing only", "Touch and sight", "Sight and hearing", "Sight only"], 2, "TV = video + audio = sight and hearing."],
+            ["Media Characteristics", "Which statement about the characteristics of media is correct (Exercise 3 (1))?", ["Radio conveys information through video and audio", "Newspapers are highly effective at spreading information rapidly", "TV allows two-way interaction with users", "SNS is a medium that allows users to post and share information"], 3, "Only the SNS statement is correct; the others swap characteristics."],
+
+            // ---- Website strengths & constraints ----
+            ["Strengths & Constraints", "Which of these is a STRENGTH of websites?", ["It always works without the Internet", "Information can be updated at any time", "It reaches users automatically", "It looks the same on every device"], 1, "Strength ②: information can be updated at any time."],
+            ["Strengths & Constraints", "Which of these is a CONSTRAINT of websites?", ["It normally requires an Internet connection", "It can combine text, images, and video", "It can be accessed from almost anywhere", "It allows forms and comments"], 0, "Constraint ①: normally requires an Internet connection (unless cached)."],
+            ["Strengths & Constraints", "“A website can be used with just a browser.” What does this mean?", ["It needs a special printer", "It works only on TV", "No dedicated app installation is required", "It must be downloaded first"], 2, "Strength ⑤: just a browser; no dedicated app installation."],
+            ["Strengths & Constraints", "Which option is NOT an appropriate characteristic of websites (Try 2 (1))?", ["Information can be updated at any time", "Text, images, and video can be combined", "Two-way interaction is possible through forms", "Information automatically reaches users without them actively accessing it"], 3, "Users must actively access a website; that is a constraint."],
+            ["Strengths & Constraints", "Why might the same website load quickly for one user and slowly for another?", ["The website changes its content for each user", "Display and loading speed differ depending on the device and network environment", "Websites only work in the morning", "Websites cannot show images"], 1, "Constraint ③: speed depends on the user's device and network."],
+            ["Strengths & Constraints", "When can a website normally be viewed without an Internet connection?", ["When the page is cached", "Never, under any condition", "Always", "Only on TV"], 0, "Textbook: normally requires the Internet, unless the page is cached."],
+            ["Strengths & Constraints", "Which strength lets a website reach people in other countries?", ["It is printed on paper", "It is one-way", "It can be accessed from almost anywhere in the world", "It uses audio only"], 2, "Strength ③: accessed from almost anywhere in the world."],
+            ["Strengths & Constraints", "How many strengths and constraints of websites does the textbook list?", ["3 strengths and 5 constraints", "4 strengths and 4 constraints", "2 strengths and 2 constraints", "5 strengths and 3 constraints"], 3, "Five strengths (①–⑤) and three constraints (①–③)."],
+            ["Strengths & Constraints", "A school website has a form where parents can send questions. Which strength is this?", ["It is printed", "Two-way interaction with users through forms", "It reaches people automatically", "It needs no Internet"], 1, "Strength ④: two-way interaction through forms, comments, etc."],
+            ["Strengths & Constraints", "A great website gets very few visitors because nobody knows it exists. Which constraint explains this?", ["Information does not reach users unless they actively access it", "It cannot combine images and text", "It cannot be updated", "It needs a dedicated app"], 0, "Constraint ②: users must seek a website; it does not come to them."],
+            ["Strengths & Constraints", "Which set correctly summarises the KEY TERMS for website strengths?", ["Printed, one-way, audio", "Needs Internet; users must seek it", "Diverse, updatable, global, two-way", "Fast spreading, word of mouth"], 2, "Key terms: website strengths = diverse, updatable, global, two-way."],
+
+            // ---- Choosing media ----
+            ["Choosing Media", "Which media suit the purpose ‘inform many people at once’?", ["Email, direct messages", "Website only", "Newspaper only", "TV, SNS ads"], 3, "Textbook table: inform many at once → TV, SNS ads (wide reach)."],
+            ["Choosing Media", "Which medium suits ‘provide detailed information’?", ["Radio", "Website", "TV", "SNS ads"], 1, "Website: no limit on information volume; viewable at any time."],
+            ["Choosing Media", "Which media suit ‘deliver information directly to specific people’?", ["Email, direct messages", "TV", "Radio", "Newspaper"], 0, "Email and direct messages can be delivered individually."],
+            ["Choosing Media", "Which medium suits ‘spread by word of mouth’?", ["Newspaper", "Radio", "SNS", "TV"], 2, "SNS: users can voluntarily share and spread information."],
+            ["Choosing Media", "What is the reason given for using a website to provide detailed information?", ["Wide reach to many people at once", "It can be delivered individually", "Users share it voluntarily", "No limit on information volume; can be viewed at any time"], 3, "Textbook reason: no limit on volume; viewable any time."],
+            ["Choosing Media", "What is the reason given for using TV and SNS ads to inform many people at once?", ["Individual delivery", "Wide reach", "Unlimited detail", "Printed copies"], 1, "Reason: wide reach."],
+            ["Choosing Media", "On what TWO things does the right choice of medium depend?", ["The purpose and the target audience", "The price and the colour", "The weather and the time", "The sender's name and age"], 0, "Choose the most suitable medium according to purpose and target audience."],
+            ["Choosing Media", "Which option most appropriately describes the choice of media (Exercise 3 (2))?", ["Always use only one medium", "A website is always sufficient", "It is important to choose the most suitable medium according to the purpose and target audience", "With SNS, TV and websites are not needed"], 2, "Only option C matches the lesson; the others claim one medium is enough."],
+            ["Choosing Media", "In practice, how are media usually used?", ["Only one medium at a time", "Only TV for everything", "Never together", "Multiple media are often used in combination"], 3, "Textbook p. 77: multiple media are often combined."],
+            ["Choosing Media", "Which is the textbook's example of combining media?", ["A newspaper replaces a website", "A TV commercial directs viewers to a website, and the website encourages spreading through SNS", "Radio is used to send private emails", "SNS is used to print posters"], 1, "TV ad → website → SNS."],
+            ["Choosing Media", "Send campaign information directly to EXISTING customers. Best medium?", ["Email", "TV", "Radio", "SNS ads to everyone"], 0, "Specific people → email (individual delivery)."],
+            ["Choosing Media", "Deliver VIDEO of a new product to many people at once. Best medium?", ["Email", "Newspaper", "TV", "Radio"], 2, "Many people + video → TV."],
+            ["Choosing Media", "Make the detailed specifications and usage of a new product available at any time. Best medium?", ["TV", "Radio", "SNS", "Website"], 3, "Full detail at any time → website."],
+
+            // ---- Textbook questions ----
+            ["Textbook Questions", "Worked Example: “TV is a medium that allows two-way interaction with users.” This statement is:", ["True (○)", "False (×): TV is one-way, from sender to receiver", "True only for news", "False: TV has no audio"], 1, "TV is one-way."],
+            ["Textbook Questions", "Worked Example: “A website normally can be viewed even without an Internet connection.” This statement is:", ["False (×): a website normally requires an Internet connection", "True (○)", "True only on phones", "False: websites need a printer"], 0, "A website normally needs the Internet."],
+            ["Textbook Questions", "Worked Example: “A website can present diverse information such as text, images, and video in combination.” This statement is:", ["False (×)", "False: websites show text only", "True (○): it is a strength of websites", "True only for SNS"], 2, "Combining diverse information is a website strength."],
+            ["Textbook Questions", "Exercise 2: “...it has the constraints that it cannot be viewed without an ( a ) connection...” What is (a)?", ["Radio", "Telephone", "Electric", "Internet"], 3, "Fill-in-the-blank: (a) Internet, (b) access, (c) multiple."],
+            ["Textbook Questions", "Exercise 2: “...information does not reach users unless they actively ( b ) it.” What is (b)?", ["Print", "Access", "Delete", "Broadcast"], 1, "(b) access: users must actively access a website."],
+            ["Textbook Questions", "Exercise 2: “In actual information dissemination, ( c ) media are often combined...” What is (c)?", ["Multiple", "Printed", "Single", "Secret"], 0, "(c) multiple: several media are combined."],
+            ["Textbook Questions", "Worked Example (2): ‘Have users spread information by word of mouth’ matches which medium?", ["TV", "Website", "SNS", "Newspaper"], 2, "Word of mouth → SNS."],
+
+            // ---- Think as an engineer / application ----
+            ["Think as an Engineer", "Library program: which audience is HARDEST to reach with a website alone?", ["A student with a smartphone", "The librarian", "A teacher with a laptop", "A family with no home Internet"], 3, "A website normally needs the Internet, so offline families may never see it."],
+            ["Think as an Engineer", "Library program: which medium best reaches families who may not be online?", ["A website only", "A printed poster or local radio", "An email newsletter", "An online form"], 1, "Offline media (poster, radio) reach them where they already are."],
+            ["Think as an Engineer", "The library must choose between ‘use one medium only’ and ‘combine media by purpose’. Which is better, and why?", ["Combine media by purpose, because no single medium reaches every audience", "One medium only, because it is cheaper and reaches everyone", "One medium only, because combining confuses people", "Combine media, because websites are two-way"], 0, "No medium is best for everything; combine so each does what it does best."],
+            ["Think as an Engineer", "Hospital (In a New Context): which medium reaches many people quickly with the new opening hours?", ["A private email to one patient", "A printed receipt", "SNS (posts that people share)", "A cached web page"], 2, "SNS spreads information rapidly (TV and radio also give wide reach)."],
+            ["Think as an Engineer", "Hospital: which medium lets patients ASK QUESTIONS?", ["TV", "Radio", "Newspaper", "A website with a question form (or SNS)"], 3, "Two-way interaction needs a website form or SNS; the others are one-way."],
+            ["Think as an Engineer", "A school event must be announced without TV. Which mix is most suitable?", ["Only a website", "Posters, the school website, the school's SNS page, and messages to parents", "Only radio", "Only a newspaper ad"], 1, "Combine media by purpose: posters (offline), website (detail), SNS (spreading), messages (direct)."],
+            ["Think as an Engineer", "Which sentence best states the key takeaway of Lesson 4-1?", ["No medium is best for everything: match the medium to the purpose and audience, and combine media", "A website is always the best medium", "TV makes all other media unnecessary", "SNS should replace every other medium"], 0, "Key takeaway: match the medium to purpose and audience; combine media."]
+        ].map(([type, q, choices, correctIndex, hint]) => ({ type, q, choices, correctIndex, hint }));
+        // INSTANT_FEEDBACK_V1: per-choice explanations [why each option is right/wrong]
+        const QUIZ_WHY = [["TV conveys information through video + audio, and one broadcast reaches a huge number of people at the same time.", "Radio is audio only. It has no video, so it cannot match “video + audio”.", "A newspaper is printed text + images. It has no video and no sound.", "Email is not one of the textbook's mass media for video + audio; it is delivered to specific people, not broadcast to many at once."], ["TV adds video to the audio, so it appeals to sight AND hearing, not hearing only.", "Radio conveys audio only, so it appeals ONLY to hearing.", "A website combines text, images, and video, so it appeals mainly to sight (and sometimes hearing too).", "SNS posts are text, images, and video, so they are not hearing-only."], ["SNS is online: you need the Internet to see posts. It is not a printed medium.", "A website is online and normally needs an Internet connection. It is not printed.", "A newspaper is printed on paper, so it lasts physically and can be read anywhere without the Internet.", "TV is broadcast and needs a receiver. It is not printed and does not remain physically."], ["Radio is one-way: listeners cannot post or share through it.", "A newspaper is printed and one-way: readers cannot post or share in it, and it spreads slowly.", "TV gives wide reach, but it is one-way: viewers cannot post or share through it.", "SNS lets users post and share, so information spreads very rapidly, and it is two-way."], ["“Users can respond and share” is the definition of TWO-way, the opposite of one-way.", "One-way means information travels from the sender to the receiver only; the receiver cannot reply through the medium.", "Direction is not about the type of content. A one-way medium can carry text, images, video, or audio.", "Needing the Internet is a separate constraint. Radio and TV are one-way and do not need the Internet."], ["Two-way means users can respond and share, so information travels in both directions.", "Being shown on two channels does not let the receiver reply. It is still one-way.", "Mixing text and images is about content type, not direction.", "Printing on both sides has nothing to do with users responding."], ["A newspaper must be held and read with your eyes, so you cannot read it while driving.", "A website needs a screen, your eyes, and usually the Internet, so it is not used while driving.", "Radio is audio only and is received almost anywhere, so you can listen while doing other tasks such as driving.", "Email needs a screen and attention, so it is not received alongside tasks like driving."], ["Video + audio describes TV, not a printed newspaper.", "Audio only describes radio.", "A printed newspaper cannot hold video. Text + images + video describes a website.", "A newspaper is printed text + images."], ["“Always two-way only” is wrong: most of a website is the site talking to the user (one-way).", "A website is basically one-way, but two-way is possible through forms, comments, and similar features.", "“No interaction” is wrong: forms and comments allow two-way interaction.", "Every medium has a direction; a website is basically one-way with two-way features."], ["SNS lets users respond, post, and share, so it is two-way.", "TV is one-way: from the broadcaster to the viewer only.", "Radio is one-way: from the station to the listener only.", "A newspaper is one-way: from the publisher to the reader only."], ["Hearing only is radio. TV also has video.", "TV does not use touch.", "TV conveys video + audio, so it appeals to both sight and hearing.", "Sight only would be a silent medium; TV also has audio."], ["Radio conveys audio only, not video.", "Newspapers are printed and slow; spreading information rapidly is a characteristic of SNS.", "TV is one-way; viewers cannot interact through it.", "This is the only correct statement: SNS lets users post and share information."], ["Websites normally require an Internet connection; that is a constraint, not a strength.", "Strength ②: website information can be updated at any time.", "A website does NOT reach users automatically; users must actively access it (constraint ②).", "Display and speed differ by device and network (constraint ③), so it does not look the same everywhere."], ["Constraint ①: a website normally requires an Internet connection (unless the page is cached).", "Combining text, images, and video is strength ①, not a constraint.", "Being accessible from almost anywhere is strength ③.", "Forms and comments (two-way interaction) are strength ④."], ["A website does not need a printer; it is viewed on a screen.", "Websites are viewed in a browser on computers and phones, not only on TV.", "Strength ⑤: a website works with just a browser, so no dedicated app installation is required.", "Nothing needs to be downloaded or installed first; you just open it in a browser."], ["Updating information at any time is a real website strength (②).", "Combining text, images, and video is a real website strength (①).", "Two-way interaction through forms is a real website strength (④).", "This is NOT true: information does not reach users unless they actively access the website (constraint ②)."], ["A normal website shows the same content to everyone; content does not explain a speed difference.", "Constraint ③: display and loading speed differ depending on the user's device and network environment.", "Websites can be viewed at any time of day.", "Websites can show images; combining text, images, and video is a strength."], ["A cached page is saved on the device, so it can be viewed without an Internet connection.", "“Never” is wrong: the textbook gives the exception of a cached page.", "“Always” is wrong: a website normally requires an Internet connection.", "Websites are viewed in a browser, not “only on TV”."], ["Printed paper is a newspaper feature, and it does not help reach other countries.", "Being one-way is about direction, not reach; websites are actually two-way capable.", "Strength ③: a website can be accessed from almost anywhere in the world, so people in other countries can see it.", "Audio only describes radio, not websites."], ["The numbers are reversed: the textbook lists 5 strengths and 3 constraints.", "It is not 4 and 4: there are 5 strengths and 3 constraints.", "It is not 2 and 2: there are 5 strengths and 3 constraints.", "The textbook lists five strengths (①–⑤) and three constraints (①–③)."], ["Being printed is not a website feature.", "A form lets parents send messages back: strength ④, two-way interaction through forms, comments, etc.", "Websites do NOT reach people automatically; that is constraint ②.", "Websites normally DO need the Internet (constraint ①)."], ["Constraint ②: information does not reach users unless they actively access the site, so an unknown site gets few visitors.", "Websites CAN combine images and text; that is a strength.", "Websites CAN be updated at any time; that is a strength.", "Websites need only a browser, not a dedicated app."], ["Printed, one-way, audio describe newspaper and radio features, not website strengths.", "Needing the Internet and users having to seek it are website CONSTRAINTS, not strengths.", "Website strengths: diverse (text, images, video), updatable, global (accessible anywhere), and two-way.", "Fast spreading and word of mouth are SNS features."], ["Email and direct messages are for specific people, not many at once.", "A website must be actively visited, so it does not reach many people at once by itself.", "A newspaper alone is printed and slower; the textbook names TV and SNS ads for this purpose.", "TV and SNS ads have wide reach, so they inform many people at once."], ["Radio is audio only and short, so it cannot hold detailed information.", "A website has no limit on information volume and can be viewed at any time, so it suits detailed information.", "TV is good for wide reach, but a broadcast is short and cannot hold full details.", "SNS ads are short and aim at reach, not detail."], ["Email and direct messages can be delivered individually to specific people.", "TV broadcasts to everyone; it cannot target specific individuals.", "Radio broadcasts to all listeners; it is not individual.", "A newspaper is printed for all readers; it is not individual."], ["A newspaper is one-way; readers cannot share it instantly online.", "Radio is one-way; listeners cannot share through it.", "SNS lets users voluntarily share posts, so information spreads by word of mouth.", "TV is one-way; viewers cannot share through it."], ["Wide reach is the reason for TV and SNS ads, not websites.", "Individual delivery is the reason for email and direct messages.", "Voluntary sharing is the reason for SNS.", "Textbook reason for a website: no limit on information volume, and it can be viewed at any time."], ["Individual delivery is the reason for email, not TV and SNS ads.", "TV and SNS ads are chosen because of their wide reach.", "Unlimited detail is the reason for websites.", "Printed copies relate to newspapers and posters, not TV or SNS ads."], ["The right medium depends on the purpose (what you want to achieve) and the target audience (who must receive it).", "Price and colour are not the textbook's criteria for choosing a medium.", "Weather and time are not the criteria for choosing a medium.", "The sender's name and age do not decide which medium is suitable."], ["Using only one medium is wrong: no single medium suits every purpose and audience.", "A website is not always sufficient: it needs the Internet and users must seek it.", "Choosing the most suitable medium according to the purpose and target audience is exactly the lesson's rule.", "SNS does not replace TV and websites; each medium has its own strengths."], ["In practice media are combined; using one at a time is not how it is usually done.", "TV is not used for everything; it cannot give full details or two-way interaction.", "Media are often used together, so “never together” is wrong.", "Textbook p. 77: in practice, multiple media are often used in combination."], ["A newspaper replacing a website is not combining; it is swapping one for another.", "The textbook example: a TV commercial directs viewers to a website, and the website encourages spreading through SNS.", "Radio cannot send private emails.", "SNS is not used to print posters."], ["Existing customers are specific people, so email (individual delivery) suits them.", "TV broadcasts to everyone, not only to existing customers.", "Radio broadcasts to everyone and cannot target specific customers.", "SNS ads go to the general public, not directly to existing customers."], ["Email is for specific people, not many people at once.", "A newspaper cannot show video.", "TV delivers video + audio to many people at once.", "Radio has no video; it is audio only."], ["TV is short and scheduled; it cannot keep full specifications available at any time.", "Radio is audio only and short; it cannot hold detailed specifications.", "SNS posts are short and spread fast, but they are not a place for complete details.", "A website has no limit on volume and can be viewed at any time, so it suits detailed specifications."], ["The statement is not true: TV does not let viewers respond through it.", "False: TV is one-way, from the sender (broadcaster) to the receiver (viewer).", "There is no “news exception”: TV is one-way for all programs.", "The reason is wrong: TV DOES have audio; the real error is that TV is one-way."], ["False: a website normally requires an Internet connection (unless the page is cached).", "It is not true: without the Internet a website normally cannot be viewed.", "Phones also need the Internet to load a website normally.", "The reason is wrong: websites never need a printer; the real reason is the Internet connection."], ["The statement is not false: combining diverse information is a website strength.", "Websites are not text only; they combine text, images, and video.", "True: presenting text, images, and video in combination is strength ① of websites.", "This is a website strength, not something only SNS can do."], ["Radio is a medium, not a type of connection a website needs.", "A telephone connection is not what websites require.", "Electricity is not the textbook's answer; the constraint is an Internet connection.", "A website cannot be viewed without an Internet connection, so (a) = Internet."], ["Printing has nothing to do with a website reaching users.", "Users must actively ACCESS the website, so (b) = access.", "Deleting makes no sense in this sentence.", "Broadcasting is what TV and radio do; a website must be accessed by the user."], ["In practice several (multiple) media are combined, so (c) = multiple.", "“Printed” media would leave out TV, websites, and SNS; the point is combining several media of any kind.", "“Single” contradicts “combined”: you cannot combine one medium.", "“Secret” media makes no sense in information dissemination."], ["TV is one-way; viewers cannot spread it by sharing.", "A website gives detail, but sharing by word of mouth is the SNS feature.", "SNS lets users share posts voluntarily, which is word of mouth.", "A newspaper is printed and one-way; it does not let readers share instantly."], ["A student with a smartphone can open a website easily.", "The librarian works with the library and can access its website.", "A teacher with a laptop can access the website.", "A website normally needs the Internet, so a family with no home Internet may never see it: the hardest to reach."], ["A website alone does not reach people who are not online.", "Offline media like a printed poster or local radio reach families where they already are, with no Internet needed.", "An email newsletter needs the Internet and an email address.", "An online form needs the Internet, so offline families cannot use it."], ["Combine media by purpose: no single medium reaches every audience, so each medium does what it does best.", "One medium does NOT reach everyone; offline families, for example, are missed by a website.", "Combining media does not confuse people; it helps reach different audiences.", "Combining is right, but this reason is wrong: the reason is that no single medium reaches everyone, not that websites are two-way."], ["A private email reaches one patient only, not many people.", "A printed receipt is given to one person; it does not spread information.", "SNS posts that people share spread information to many people quickly.", "A cached web page is an offline copy on one device; it does not reach anyone new."], ["TV is one-way; patients cannot ask questions through it.", "Radio is one-way; listeners cannot ask questions through it.", "A newspaper is one-way; readers cannot ask questions through it.", "A website with a question form (or SNS) allows two-way interaction, so patients can ask questions."], ["A website alone misses people who are offline or who never visit it.", "Combining posters (offline), the website (detail), SNS (spreading), and messages to parents (direct) covers every purpose and audience.", "Radio alone cannot give details or reach parents directly.", "A newspaper ad alone is one-way, slow, and misses many people."], ["Key takeaway: no medium is best for everything, so match the medium to the purpose and audience, and combine media.", "A website is not always best; it needs the Internet and users must seek it.", "TV does not make other media unnecessary; it is one-way and cannot give full detail.", "SNS should not replace every medium; it misses offline audiences and cannot hold full detail."]];
+        // ===== Instant answer feedback (replaces per-question hints) =====
+        quizBank.forEach((it, i) => { it.why = (typeof QUIZ_WHY !== 'undefined' && QUIZ_WHY[i]) ? QUIZ_WHY[i] : []; });
+        const FB_TXT = { letters: ['A','B','C','D'], align: 'text-left', iconGap: 'mr-1', tagCorrect: 'Correct answer', tagYours: 'Your answer',
+            correct: 'Correct! Well done.', wrong: 'Wrong answer. The correct one is marked in green.',
+            whyRight: (l) => `Why (${l}) is correct:`, whyWrong: (l) => `Why your answer (${l}) is wrong:`,
+            scoreSoFar: (c, n) => `Score so far: ${c} / ${n}`, locked: 'Answer locked' };
+        function fbEsc(s) { return String(s); }
+        function quizScoreSoFar() {
+            let answered = 0, correct = 0;
+            quizBank.forEach((it, i) => { if (selectedOptions[i] !== null) { answered++; if (selectedOptions[i] === it.correctIndex) correct++; } });
+            return { answered, correct };
+        }
+        function buildChoicesHtml(qData, qIdx) {
+            const picked = selectedOptions[qIdx];
+            const locked = picked !== null;
+            let html = '';
+            qData.choices.forEach((cText, i) => {
+                const isCorrect = i === qData.correctIndex;
+                const isPicked = picked === i;
+                let box = 'border-beschool-border hover:bg-slate-50 font-medium cursor-pointer';
+                let circle = 'bg-white text-beschool-slate border-slate-300';
+                let mark = FB_TXT.letters[i];
+                let tag = '';
+                if (locked) {
+                    if (isCorrect) {
+                        box = 'border-emerald-500 bg-emerald-50 font-black ring-1 ring-emerald-500 cursor-default';
+                        circle = 'bg-emerald-600 text-white border-emerald-600';
+                        mark = '<i class="fa-solid fa-check"></i>';
+                        tag = `<span class="shrink-0 text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white">${FB_TXT.tagCorrect}</span>`;
+                    } else if (isPicked) {
+                        box = 'border-rose-500 bg-rose-50 font-black ring-1 ring-rose-500 cursor-default';
+                        circle = 'bg-rose-600 text-white border-rose-600';
+                        mark = '<i class="fa-solid fa-xmark"></i>';
+                        tag = `<span class="shrink-0 text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-600 text-white">${FB_TXT.tagYours}</span>`;
+                    } else {
+                        box = 'border-beschool-border bg-white opacity-60 font-medium cursor-default';
+                    }
+                }
+                html += `
+                    <div ${locked ? '' : `onclick="pickQuizAnswer(${i})"`} class="p-3 sm:p-3.5 rounded-xl border ${box} transition flex items-center gap-3 ${FB_TXT.align}">
+                        <div class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold ${circle} shrink-0">${mark}</div>
+                        <span class="flex-1 text-xs sm:text-sm text-beschool-navy leading-relaxed">${cText}</span>
+                        ${tag}
+                    </div>`;
+            });
+            return html;
+        }
+        function whyRight(qData) { return (qData.why && qData.why[qData.correctIndex]) || qData.hint; }
+        function whyWrong(qData, i) { return (qData.why && qData.why[i]) || ''; }
+        function buildFeedbackHtml(qData, qIdx) {
+            const picked = selectedOptions[qIdx];
+            if (picked === null) return '';
+            const ok = picked === qData.correctIndex;
+            const s = quizScoreSoFar();
+            const L = FB_TXT.letters;
+            const wrongWhy = ok ? '' : whyWrong(qData, picked);
+            return `
+                <div id="quizFeedback" class="fb-pop p-3.5 sm:p-4 rounded-xl border-2 ${ok ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'} space-y-2.5 ${FB_TXT.align}">
+                    <div class="flex items-center gap-2 font-black text-sm sm:text-base ${ok ? 'text-emerald-800' : 'text-rose-800'}">
+                        <i class="fa-solid ${ok ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-lg"></i>
+                        <span>${ok ? FB_TXT.correct : FB_TXT.wrong}</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="block text-emerald-800 mb-0.5"><i class="fa-solid fa-check ${FB_TXT.iconGap}"></i>${FB_TXT.whyRight(L[qData.correctIndex])}</strong>
+                        ${whyRight(qData)}
+                    </div>
+                    ${!ok ? `<div class="p-2.5 rounded-lg bg-white border border-rose-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="block text-rose-800 mb-0.5"><i class="fa-solid fa-xmark ${FB_TXT.iconGap}"></i>${FB_TXT.whyWrong(L[picked])}</strong>
+                        ${wrongWhy}
+                    </div>` : ''}
+                    <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-500 pt-0.5">
+                        <span><i class="fa-solid fa-star text-amber-500 ${FB_TXT.iconGap}"></i>${FB_TXT.scoreSoFar(s.correct, s.answered)}</span>
+                        <span><i class="fa-solid fa-lock ${FB_TXT.iconGap}"></i>${FB_TXT.locked}</span>
+                    </div>
+                </div>`;
+        }
+        function pickQuizAnswer(choiceIdx) {
+            if (selectedOptions[curQIdx] !== null) return;
+            selectedOptions[curQIdx] = choiceIdx;
+            renderQuestion();
+            const fb = document.getElementById('quizFeedback');
+            if (fb) {
+                const r = fb.getBoundingClientRect();
+                if (r.bottom > window.innerHeight) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+        function navStateClass(idx) {
+            const a = selectedOptions[idx];
+            if (a === null) return null;
+            return a === quizBank[idx].correctIndex
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-300 font-black'
+                : 'bg-rose-50 text-rose-700 border-rose-300 font-black';
+        }
+        function reviewExplainHtml(qItem, idx) {
+            const a = selectedOptions[idx];
+            let h = `<span class="block">${whyRight(qItem)}</span>`;
+            if (a !== null && a !== qItem.correctIndex && whyWrong(qItem, a)) {
+                h += `<span class="block mt-1.5 text-rose-700"><strong>${FB_TXT.whyWrong(FB_TXT.letters[a])}</strong> ${whyWrong(qItem, a)}</span>`;
+            }
+            return h;
+        }
+        document.head.insertAdjacentHTML('beforeend', '<style>@keyframes fbPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.fb-pop{animation:fbPop .25s ease-out}</style>');
+        // ===== end instant feedback =====
+
+        let curQIdx = 0;
+        let selectedOptions = new Array(quizBank.length).fill(null);
+
+        function renderQuickNav() {
+            let gridHtml = '';
+            let answeredCount = 0;
+            quizBank.forEach((_, idx) => {
+                const isCurrent = curQIdx === idx;
+                const isAnswered = selectedOptions[idx] !== null;
+                if (isAnswered) answeredCount++;
+                let stateClass = 'bg-white text-beschool-slate border-slate-200 hover:border-beschool-orange';
+                if (isAnswered) stateClass = navStateClass(idx);
+                if (isCurrent) stateClass = 'bg-beschool-orange text-white border-beschool-orange ring-2 ring-orange-200 font-black';
+                gridHtml += `<button onclick="jumpToQuestion(${idx})" class="h-7 rounded-lg border text-[11px] flex items-center justify-center transition ${stateClass}">${idx + 1}</button>`;
+            });
+            document.getElementById('quickNavGrid').innerHTML = gridHtml;
+            document.getElementById('quizAnsweredBadge').innerText = `Answered: ${answeredCount} / ${quizBank.length}`;
+        }
+
+        function jumpToQuestion(targetIndex) { curQIdx = targetIndex; renderQuestion(); }
+
+        function renderQuestion() {
+            const qData = quizBank[curQIdx];
+            document.getElementById('activeQIndex').innerText = curQIdx + 1;
+            document.getElementById('totalQCount').innerText = quizBank.length;
+            renderQuickNav();
+
+            let typeBadgeColor = 'bg-orange-100 text-beschool-orange border-orange-200';
+            if (qData.type === 'Strengths & Constraints') typeBadgeColor = 'bg-blue-100 text-blue-700 border-blue-200';
+            if (qData.type === 'Think as an Engineer') typeBadgeColor = 'bg-purple-100 text-purple-700 border-purple-200';
+            if (qData.type === 'Choosing Media') typeBadgeColor = 'bg-emerald-100 text-emerald-700 border-emerald-200';
+            if (qData.type === 'Textbook Questions') typeBadgeColor = 'bg-amber-100 text-amber-800 border-amber-200';
+
+            const choicesHtml = buildChoicesHtml(qData, curQIdx);
+
+            document.getElementById('quizContainer').innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-black px-2.5 py-0.5 rounded-md border ${typeBadgeColor}">
+                            <i class="fa-solid fa-tag mr-1"></i> Category: ${qData.type}
+                        </span>
+                    </div>
+                    <h4 class="text-sm sm:text-base font-black text-beschool-navy leading-relaxed pt-1">${curQIdx + 1}. ${qData.q}</h4>
+                    <div class="space-y-2 pt-1">${choicesHtml}</div>
+                    ${buildFeedbackHtml(qData, curQIdx)}
+                    <div id="quizAlert" class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i> Please choose an answer to continue!
+                    </div>
+                </div>`;
+
+            document.getElementById('btnPrevQ').classList.toggle('hidden', curQIdx === 0);
+            const nextBtn = document.getElementById('btnNextQ');
+            nextBtn.innerHTML = curQIdx === quizBank.length - 1
+                ? `<span>Submit &amp; Calculate Score 🏁</span>`
+                : `<span>Next</span> <i class="fa-solid fa-arrow-right ml-1"></i>`;
+        }
+
+        /* hints removed: instant feedback now shown after each answer */
+
+        function nextQuestion() {
+            if (selectedOptions[curQIdx] === null) {
+                document.getElementById('quizAlert').classList.remove('hidden');
+                return;
+            }
+            if (curQIdx < quizBank.length - 1) { curQIdx++; renderQuestion(); }
+            else finalizeQuiz();
+        }
+        function prevQuestion() { if (curQIdx > 0) { curQIdx--; renderQuestion(); } }
+
+        function finalizeQuiz() {
+            let score = 0;
+            quizBank.forEach((item, idx) => { if (selectedOptions[idx] === item.correctIndex) score++; });
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.getElementById('btnPrevQ').classList.add('hidden');
+            document.getElementById('btnNextQ').classList.add('hidden');
+            document.getElementById('quizScoreboard').classList.remove('hidden');
+            const percent = Math.round((score / quizBank.length) * 100);
+            document.getElementById('quizScoreText').innerHTML = `You scored <span class="text-beschool-orange text-lg font-black">${score} out of ${quizBank.length}</span> — <span class="text-emerald-600 text-lg font-black">${percent}%</span>.`;
+            document.getElementById('quizStatsDetails').innerText = `Correct: ${score} | Incorrect or skipped: ${quizBank.length - score}`;
+            applyTargetedFeedback(percent);
+            renderDetailedReview();
+            document.getElementById('quizScoreboard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function applyTargetedFeedback(percent) {
+            const card = document.getElementById('motivationCard');
+            const iconContainer = document.getElementById('scoreIconContainer');
+            const name = escapeHtml(currentStudentName || "champion");
+            if (percent >= 95) {
+                iconContainer.className = "w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-sm";
+                iconContainer.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                card.className = "max-w-xl mx-auto p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-left space-y-2 shadow-xs";
+                card.innerHTML = `<div class="flex items-center gap-2 text-emerald-800 font-black text-sm sm:text-base"><i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i><span>Grade: Excellent (95% and above)</span></div>
+                    <p class="text-xs sm:text-sm text-emerald-950 leading-relaxed font-bold">Well done, ${name}! You clearly understand how the five media differ, the strengths and constraints of websites, and how to choose and combine media for a purpose and audience. Keep it up!</p>`;
+            } else if (percent >= 90) {
+                iconContainer.className = "w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-3xl mx-auto shadow-sm";
+                iconContainer.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                card.className = "max-w-xl mx-auto p-4 sm:p-5 rounded-2xl bg-blue-50 border-2 border-blue-400 text-left space-y-2 shadow-xs";
+                card.innerHTML = `<div class="flex items-center gap-2 text-blue-800 font-black text-sm sm:text-base"><i class="fa-solid fa-award text-blue-600 text-lg"></i><span>Grade: Very Good (90% to 94%)</span></div>
+                    <p class="text-xs sm:text-sm text-blue-950 leading-relaxed font-bold">Good work, ${name}. You have the core ideas of comparing and choosing media. Check the few questions you missed in the review below and you will be at full marks.</p>`;
+            } else {
+                iconContainer.className = "w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto shadow-sm";
+                iconContainer.innerHTML = '<i class="fa-solid fa-book-open-reader"></i>';
+                card.className = "max-w-xl mx-auto p-4 sm:p-5 rounded-2xl bg-amber-50 border-2 border-amber-400 text-left space-y-2 shadow-xs";
+                card.innerHTML = `<div class="flex items-center gap-2 text-amber-900 font-black text-sm sm:text-base"><i class="fa-solid fa-circle-exclamation text-amber-600 text-lg"></i><span>Result: below 90% — time for another review</span></div>
+                    <p class="text-xs sm:text-sm text-amber-950 leading-relaxed font-bold">${name}, go back to the Explanation tab: memorize the media comparison table (one-way vs two-way), the 5 strengths and 3 constraints of websites, and the purpose → medium table, try the media matcher once more, then retake the exam.</p>`;
+            }
+        }
+
+        function renderDetailedReview() {
+            document.getElementById('quizReviewList').innerHTML = quizBank.map((qItem, idx) => {
+                const userChoiceIdx = selectedOptions[idx];
+                const isCorrect = userChoiceIdx === qItem.correctIndex;
+                const statusBadge = isCorrect
+                    ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-circle-check text-emerald-600"></i> Correct</span>'
+                    : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black bg-rose-100 text-rose-800 border border-rose-200"><i class="fa-solid fa-circle-xmark text-rose-600"></i> Incorrect</span>';
+                const userChoiceText = userChoiceIdx !== null ? qItem.choices[userChoiceIdx] : 'Not answered';
+                return `
+                    <div class="p-4 rounded-xl border ${isCorrect ? 'border-emerald-200 bg-white' : 'border-rose-200 bg-rose-50/20'} text-xs sm:text-sm space-y-2.5 text-left">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                            <span class="font-black text-beschool-navy">Question ${idx + 1}: ${qItem.type}</span>
+                            ${statusBadge}
+                        </div>
+                        <p class="font-bold text-beschool-slate leading-relaxed">${qItem.q}</p>
+                        <div class="space-y-1.5 pt-1">
+                            <div class="p-2.5 rounded-lg ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}"><strong>Your answer:</strong> ${userChoiceText}</div>
+                            ${!isCorrect ? `<div class="p-2.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200"><strong>Correct answer:</strong> ${qItem.choices[qItem.correctIndex]}</div>` : ''}
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 text-[11px] leading-relaxed">
+                            <strong class="text-beschool-navy block mb-0.5"><i class="fa-regular fa-lightbulb text-amber-500 mr-1"></i> Explanation:</strong>
+                            ${reviewExplainHtml(qItem, idx)}
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function resetQuizEngine() {
+            curQIdx = 0;
+            selectedOptions = new Array(quizBank.length).fill(null);
+            document.getElementById('quizScoreboard').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('btnNextQ').classList.remove('hidden');
+            renderQuestion();
+            window.scrollTo({ top: 120, behavior: 'smooth' });
+        }
+
+
+        window.onload = function () {
+            renderFlashcards();
+            selectMedium(0);
+            resetWay();
+            resetSC();
+            renderMatch();
+            comboReset();
+            renderMix();
+            selectAudience(0);
+            renderQuestion();
+        };
+    </script>
+</body>
+</html>
